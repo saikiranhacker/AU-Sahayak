@@ -1,0 +1,10 @@
+backend/venv
+backend/data
+backend/.env
+backend/.pytest_cache
+backend/data_sample_backup
+backend/capture
+backend/scripts/node_modules
+**/__pycache__
+.git
+.env

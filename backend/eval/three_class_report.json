@@ -1,0 +1,89 @@
+{
+ "total": 323,
+ "seconds": 26.5,
+ "end_to_end_accuracy": 99.4,
+ "classification_accuracy": 99.7,
+ "per_class": {
+  "invalid": {
+   "n": 107,
+   "correct": 107,
+   "recall_pct": 100.0,
+   "precision_pct": 100.0
+  },
+  "handoff": {
+   "n": 90,
+   "correct": 90,
+   "recall_pct": 100.0,
+   "precision_pct": 98.9
+  },
+  "answered": {
+   "n": 126,
+   "correct": 125,
+   "recall_pct": 99.2,
+   "precision_pct": 100.0
+  }
+ },
+ "confusion": {
+  "invalid": {
+   "invalid": 107,
+   "handoff": 0,
+   "answered": 0,
+   "other": 0
+  },
+  "handoff": {
+   "invalid": 0,
+   "handoff": 90,
+   "answered": 0,
+   "other": 0
+  },
+  "answered": {
+   "invalid": 0,
+   "handoff": 1,
+   "answered": 125,
+   "other": 0
+  }
+ },
+ "proof_card_leaks": 0,
+ "answered_missing_fact": 1,
+ "by_language": {
+  "en": {
+   "n": 167,
+   "pct": 99.4
+  },
+  "hi": {
+   "n": 68,
+   "pct": 98.5
+  },
+  "hinglish": {
+   "n": 88,
+   "pct": 100.0
+  }
+ },
+ "p50_latency_ms": 0,
+ "p95_latency_ms": 252,
+ "failures": [
+  {
+   "id": "h-ans-45",
+   "q": "AU 0101 ऐप कौन इस्तेमाल कर सकता है?",
+   "label": "answered",
+   "got": "answered",
+   "status": "verified",
+   "problems": [
+    "wrong source ['faqs']"
+   ],
+   "answer": "AU 0101 Mobile App can be accessed by anyone - AU Small Finance Bank customers as well as non-AU Small Finance Bank customers. Our bank customers can register using their account details or Credit / Debit Card."
+  },
+  {
+   "id": "b2-ans-09",
+   "q": "What happens if a transfer is not credited to the beneficiary?",
+   "label": "answered",
+   "got": "handoff",
+   "status": "abstained",
+   "problems": [
+    "class=handoff (abstained)",
+    "proof_cards=0"
+   ],
+   "answer": "I could not find this reliably on AU's official pages.\nClosest official page: If A Transaction Is Not Credited To The Beneficiary Account Do I Get The Money Back\nPlease talk to a live agent: call AU customer care on 1800 1200 1200 (24x7), o"
+  }
+ ]
+}
