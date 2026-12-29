@@ -377,8 +377,7 @@ class Pipeline:
             resp.update(status="routed", answer=t("route_branch", lang), routing={"type": "branch", "page": page})
             return resp
         if g.route == "emergency":
-            resp = self._offtopic(resp, lang)
-            resp["caveats"].append(t("route_emergency", lang))
+            resp.update(status="info", answer=t("route_emergency", lang), category="emergency")
             return resp
         if g.route == "offtopic":
             return self._offtopic(resp, lang)

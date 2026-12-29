@@ -327,6 +327,20 @@ def chat_image(body: ImageChatIn, request: Request, sess=Depends(session_from)):
                 resp = info("image_unreadable")
             else:
                 resp = pipeline.answer(sess, f"{caption} {question}".strip()[:1000], lang_pref)
+                # A short app error like "Something went wrong" has no banking terms for the text guard,
+                # even though the image reader already classified it as an AU app/site question. Give the
+                # retrieval pipeline the missing support context only when that text was routed off-topic.
+                if (question and resp.get("status") == "info"
+                        and (resp.get("trace") or {}).get("guard", {}).get("route") == "offtopic"):
+                    contextual = (f"{caption} " if caption else "") + (
+                        "I am getting an error in the AU app or website. The screen says: "
+                        f"{question}. What official support steps should I follow?")
+                    resp = pipeline.answer(sess, contextual[:1000], lang_pref)
+                    resp.setdefault("trace", {})["image_context_fallback"] = True
+                    if resp.get("status") == "abstained":
+                        help_text = t("image_error_help", resp["language"])
+                        resp["answer"] = help_text
+                        resp["blocks"] = [{"t": "text", "text": help_text}]
                 note = t("image_read", resp["language"], text=question[:200]) if question else t("image_unreadable", resp["language"])
                 resp["caveats"].insert(0, note)
                 if resp.get("category") == "handoff" and resp["status"] not in ("routed", "error"):

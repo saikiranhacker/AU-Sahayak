@@ -25,7 +25,7 @@
     '.launch:hover{background:linear-gradient(135deg,#5a2bb0,#3a1a78)}.launch:focus-visible{outline:3px solid #f26b21;outline-offset:3px}' +
     '.launch .ic{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ff8a45,#f26b21);display:grid;place-items:center;flex:none}' +
     '.launch svg{width:19px;height:19px;fill:#2a1450}' +
-    '@media (max-width:480px){.launch span.t{display:none}.launch{padding:10px}}' +
+    '@media (max-width:480px){.launch span.t{display:none}.launch{padding:10px;bottom:max(12px,env(safe-area-inset-bottom));' + side + ':max(12px,env(safe-area-inset-' + side + '))}}' +
     '@media (prefers-reduced-motion:no-preference){.launch{transition:transform .15s,box-shadow .15s;animation:pulse 3s ease-out 1.5s 3}.launch:hover{transform:translateY(-2px)}' +
     '@keyframes pulse{0%{box-shadow:0 10px 30px rgba(42,20,80,.45),0 0 0 0 rgba(242,107,33,.55)}70%,100%{box-shadow:0 10px 30px rgba(42,20,80,.45),0 0 0 16px rgba(242,107,33,0)}}}';
   var btn = document.createElement('button');
@@ -46,7 +46,7 @@
     if (loading) return;
     loading = true;
     var tag = document.createElement('script');
-    tag.src = opts.base + 'chat.js?v=20';
+    tag.src = opts.base + 'chat.js?v=24';
     tag.onload = function () {
       chat = window.AUSahayakChat.mount(root, opts, { launcher: btn, onToggle: sync });
       chat.open();

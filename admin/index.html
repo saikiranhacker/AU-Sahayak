@@ -74,8 +74,9 @@
     .attn b { font-size:22px; color:var(--brand); }
 
     /* tables */
-    .scroll { max-height:340px; overflow:auto; border:1px solid var(--line); border-radius:10px; }
+    .scroll { max-height:340px; max-width:100%; overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:10px; }
     table { border-collapse:collapse; width:100%; font-size:13px; }
+    .scroll table { width:max-content; min-width:100%; }
     th,td { border-bottom:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top; }
     tr:last-child td { border-bottom:0; }
     th { color:var(--muted); font-weight:650; font-size:12px; background:#f8f9fc; position:sticky; top:0; white-space:nowrap; }
@@ -181,6 +182,44 @@
       .sidefoot { margin:0 0 0 auto; border:0; padding:0; flex-direction:row; }
       .topbar, main { padding-left:16px; padding-right:16px; } .topbar { position:static; }
       .grid, .grid.two, .controls { grid-template-columns:minmax(0,1fr); }
+    }
+    @media (max-width:600px) {
+      #login { padding:14px; }
+      .lcard { padding:25px 20px 20px; border-radius:16px; }
+      .side { position:sticky; top:0; z-index:20; align-items:center; }
+      .brand { min-width:0; }
+      .nav { width:100%; flex-basis:100%; gap:4px; padding:2px 0 5px; scrollbar-width:thin; -webkit-overflow-scrolling:touch; }
+      .navbtn { min-height:40px; padding:8px 10px; }
+      .sidefoot { order:2; gap:2px; }
+      .topbar { padding:12px; gap:9px; }
+      .topbar h1 { font-size:18px; }
+      .topbar p { font-size:12px; }
+      .pills { gap:5px; }
+      .pill { padding:3px 8px; font-size:11px; }
+      main { padding:14px 10px 48px; }
+      .card { padding:14px 12px; }
+      .grid { gap:10px; }
+      .kpi { font-size:24px; overflow-wrap:anywhere; }
+      .toolbar { align-items:stretch; }
+      .toolbar > input[type=search], .toolbar > select { flex:1 1 100%; min-width:0; }
+      .toolbar .sub { flex-basis:100%; margin-left:0; }
+      .scorehead { padding:10px 12px; }
+      .metric { min-width:0; padding:10px 11px; }
+      .pager { justify-content:flex-start; flex-wrap:wrap; }
+      .dialog { padding:18px 16px; }
+      .dialog .actions { justify-content:stretch; flex-wrap:wrap; }
+      .dialog .actions button { flex:1 1 120px; }
+      #msg { left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); max-width:none; }
+    }
+    @media (max-width:380px) {
+      .side { padding:8px; gap:6px; }
+      .brand .mark { width:36px; height:36px; }
+      .brand b { font-size:14px; }
+      .sidefoot button { padding:7px 9px; font-size:12px; }
+      .topbar { align-items:flex-start; flex-direction:column; }
+      .pills { width:100%; }
+      .card { border-radius:10px; }
+      .score { grid-template-columns:minmax(0,1fr); }
     }
 
     /* sortable tables and pager */

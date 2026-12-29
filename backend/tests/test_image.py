@@ -153,6 +153,14 @@ def test_image_question_is_answered(client, token, monkeypatch):
     assert body["caveats"][0].startswith("From your image")
 
 
+def test_generic_app_error_screenshot_uses_support_flow(client, token, monkeypatch):
+    _model_says(monkeypatch, vision.Reading(kind="question", question="Something went wrong. Please try again later."))
+    body = _post(client, token, b64(png())).json()
+    assert body["image"]["outcome"] == "read" and body["status"] == "abstained"
+    assert "can't confirm the cause" in body["answer"] and "AU 0101" in body["answer"]
+    assert body["trace"]["image_context_fallback"] is True
+
+
 def test_sensitive_image_is_not_read(client, token, monkeypatch):
     _model_says(monkeypatch, vision.Reading(kind="question", question="OTP is 482913 for card 4111111111111111"))
     body = _post(client, token, b64(png()), message="what is this").json()

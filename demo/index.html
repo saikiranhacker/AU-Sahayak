@@ -56,7 +56,39 @@
     footer { padding:28px 0 90px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); }
     footer a { color:#0b6f66; }
     .skip { position:absolute; left:-999px; } .skip:focus { left:10px; top:10px; background:#fff; padding:8px; z-index:9999; }
-    @media (max-width:860px) { .hero .wrap { grid-template-columns:1fr; } .mock { transform:none; } nav { display:none; } }
+    @media (max-width:860px) { .hero .wrap { grid-template-columns:minmax(0,1fr); } .mock { transform:none; } .bar { align-items:flex-start; } nav { display:flex; width:100%; gap:4px; overflow-x:auto; padding:2px 0 8px; scrollbar-width:thin; white-space:nowrap; } nav a { flex:none; margin:0; } }
+    @media (max-width:600px) {
+      .wrap { padding-left:16px; padding-right:16px; }
+      .bar { gap:8px; padding:9px 0 6px; }
+      .brand { font-size:17px; gap:8px; }
+      .brand .mark { width:32px; height:32px; }
+      nav { margin:0 -2px; }
+      nav a { padding:7px 10px; font-size:13.5px; }
+      .hero { padding:40px 0 44px; }
+      .hero .wrap { gap:24px; }
+      .hero h1 { font-size:clamp(30px,9vw,42px); }
+      .hero p { font-size:16px; }
+      .btn { padding:12px 18px; }
+      .btn.ghost { margin:8px 0 0; }
+      .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 18px; margin-top:26px; }
+      .stats b { font-size:20px; }
+      .mock { border-radius:16px; }
+      .sec { margin-top:38px; }
+      .sec h2 { font-size:23px; }
+      .grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+      .card { padding:17px; }
+      .try { padding:18px 14px; margin:36px 0 46px; border-radius:16px; }
+      .try h2 { font-size:21px; }
+    }
+    @media (max-width:400px) {
+      .wrap { padding-left:12px; padding-right:12px; }
+      .brand { font-size:15px; }
+      .brand small { font-size:11px; }
+      .stats { gap:12px; }
+      .try { padding:16px 12px; }
+      .try .row { flex-direction:column; align-items:stretch; }
+      .q { width:100%; text-align:left; border-radius:12px; padding:10px 12px; }
+    }
     @media (prefers-reduced-motion:reduce) { * { transition:none !important; } html { scroll-behavior:auto; } }
   </style>
 </head>
@@ -146,7 +178,7 @@
   </main>
   <footer><div class="wrap">Prototype: answers come from a snapshot of <a href="https://www.au.bank.in" target="_blank" rel="noopener noreferrer">au.bank.in</a> pages (over 3,000) captured in December 2026, so rates and fees may have changed. Always confirm on the official website.</div></footer>
 
-  <script src="/widget/widget.js?v=19" data-site="au-demo" data-theme="light" data-position="bottom-right" data-lang="auto" defer></script>
+  <script src="/widget/widget.js?v=23" data-site="au-demo" data-theme="light" data-position="bottom-right" data-lang="auto" defer></script>
   <script>
     document.querySelectorAll('.q').forEach(function (b) {
       b.addEventListener('click', function () { window.AUSahayak.ask(b.textContent); });

@@ -70,9 +70,9 @@ T: dict[str, dict[str, str]] = {
         "hi": "कृपया लाइव एजेंट से बात करें: AU कस्टमर केयर 1800 1200 1200 (24x7) पर कॉल करें, या AU 0101 ऐप में Help and Support इस्तेमाल करें।",
         "hinglish": "Kripya live agent se baat karein: AU customer care 1800 1200 1200 (24x7) par call karein, ya AU 0101 app mein Help and Support use karein."},
     "route_emergency": {
-        "en": "If this is an emergency, please dial 112 (or 108 for an ambulance).",
-        "hi": "अगर यह आपात स्थिति है, तो कृपया 112 (एम्बुलेंस के लिए 108) डायल करें।",
-        "hinglish": "Agar emergency hai to kripya 112 (ambulance ke liye 108) dial karein."},
+        "en": "I can't place emergency calls. Please contact your local emergency services directly.",
+        "hi": "मैं आपातकालीन कॉल नहीं कर सकता। कृपया स्थानीय आपातकालीन सेवाओं से सीधे संपर्क करें।",
+        "hinglish": "Main emergency call nahi kar sakta. Kripya local emergency services se seedhe contact karein."},
     "thanks": {
         "en": "You're welcome! Ask me anything else about AU accounts, cards, loans or deposits.",
         "hi": "आपका स्वागत है! AU के खाते, कार्ड, लोन या जमा के बारे में कुछ और पूछें।",
@@ -130,9 +130,9 @@ T: dict[str, dict[str, str]] = {
         "hi": "मैं किसी एक की सिफारिश नहीं कर सकता; अपनी जरूरत के अनुसार चुनें।",
         "hinglish": "Main kisi ek ki recommendation nahi de sakta; apni zaroorat ke hisaab se chunein."},
     "search_only": {
-        "en": "Search-only mode is on because of high load. Here are the most relevant official pages:",
-        "hi": "अधिक लोड के कारण अभी केवल सर्च मोड चालू है। सबसे प्रासंगिक आधिकारिक पेज:",
-        "hinglish": "High load ki wajah se abhi search-only mode on hai. Sabse relevant official pages:"},
+        "en": "Here are the most relevant official pages:",
+        "hi": "सबसे प्रासंगिक आधिकारिक पेज:",
+        "hinglish": "Sabse relevant official pages:"},
     "gaps_intro": {
         "en": "I could not verify: {gaps}",
         "hi": "मैं इन्हें सत्यापित नहीं कर सका: {gaps}",
@@ -196,6 +196,10 @@ T: dict[str, dict[str, str]] = {
         "en": "From your image: \"{text}\"",
         "hi": "आपकी तस्वीर से: \"{text}\"",
         "hinglish": "Aapki image se: \"{text}\""},
+    "image_error_help": {
+        "en": "I can't confirm the cause from this screenshot. Check the relevant status in the AU 0101 app before retrying any payment or transfer. If the issue continues, open Help and Support in AU 0101 or contact AU customer care. Never share your OTP, PIN or password.",
+        "hi": "मैं इस स्क्रीनशॉट से कारण की पुष्टि नहीं कर सकता। किसी भुगतान या ट्रांसफर को दोबारा करने से पहले AU 0101 ऐप में उसका स्टेटस जाँचें। समस्या बनी रहे तो AU 0101 में Help and Support खोलें या AU ग्राहक सेवा से संपर्क करें। OTP, PIN या पासवर्ड साझा न करें।",
+        "hinglish": "Main is screenshot se wajah confirm nahi kar sakta. Koi payment ya transfer dobara karne se pehle AU 0101 app mein uska status check karein. Problem rahe to AU 0101 mein Help and Support kholen ya AU customer care se baat karein. Apna OTP, PIN ya password share na karein."},
 }
 
 

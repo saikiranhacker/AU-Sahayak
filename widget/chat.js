@@ -27,9 +27,6 @@ title: 'AU Sahayak', sub: 'Verified answers from official AU pages', placeholder
       f_consent: 'I agree that AU Sahayak may store my name, mobile number and email to help with my request. They are deleted after {days} days.', err_consent: 'Please tick the box to continue.',
       f_slot: 'Preferred time for a call (optional)', slot_none: 'No preference', slot_morning: 'Morning', slot_afternoon: 'Afternoon', slot_evening: 'Evening',
       thanks_name: 'Thanks, {name}.', thanks_slot: 'Your preferred call time ({slot}) is noted.', hidden: '[details hidden]',
-      attach: 'Upload a screenshot', img_ph: 'Add a question about this image (optional)', img_remove: 'Remove image', img_label: 'Image',
-      img_warn: 'Share only a screenshot of an error or notice. Never upload your card, Aadhaar, PAN, cheque, statement or OTP. The image is read once and not stored.',
-      img_type: 'Please choose a PNG, JPEG or WebP image.', img_big: 'This image is too large. Please choose a smaller screenshot.', img_fail: 'Could not open this image. Please try another one.',
       voice_mode: 'Voice mode', v_listen: 'Listening… ask your question', v_think: 'Checking official pages…', v_speak: 'Speaking… tap to interrupt',
       v_tap: 'Tap the mic to speak', v_stop: 'Stop speaking and listen', v_exit: 'Exit voice',
       v_denied: 'Microphone access is blocked. Allow it in your browser settings to use voice mode.',
@@ -58,9 +55,6 @@ title: 'AU सहायक', sub: 'AU के आधिकारिक पेज�
       f_consent: 'मैं सहमत हूं कि AU सहायक मेरी मदद के लिए मेरा नाम, मोबाइल नंबर और ईमेल सहेज सकता है। ये {days} दिन बाद हटा दिए जाते हैं।', err_consent: 'आगे बढ़ने के लिए बॉक्स पर टिक करें।',
       f_slot: 'कॉल के लिए पसंदीदा समय (वैकल्पिक)', slot_none: 'कोई पसंद नहीं', slot_morning: 'सुबह', slot_afternoon: 'दोपहर', slot_evening: 'शाम',
       thanks_name: 'धन्यवाद, {name}।', thanks_slot: 'कॉल के लिए आपका पसंदीदा समय ({slot}) नोट कर लिया गया है।', hidden: '[जानकारी छिपाई गई]',
-      attach: 'स्क्रीनशॉट अपलोड करें', img_ph: 'इस तस्वीर के बारे में सवाल लिखें (वैकल्पिक)', img_remove: 'तस्वीर हटाएं', img_label: 'तस्वीर',
-      img_warn: 'केवल किसी त्रुटि या सूचना का स्क्रीनशॉट भेजें। कार्ड, आधार, PAN, चेक, स्टेटमेंट या OTP की फोटो कभी अपलोड न करें। तस्वीर एक बार पढ़ी जाती है और सहेजी नहीं जाती।',
-      img_type: 'कृपया PNG, JPEG या WebP तस्वीर चुनें।', img_big: 'यह तस्वीर बहुत बड़ी है। कृपया छोटा स्क्रीनशॉट चुनें।', img_fail: 'यह तस्वीर खुल नहीं सकी। कृपया दूसरी तस्वीर आज़माएं।',
       voice_mode: 'वॉइस मोड', v_listen: 'सुन रहा हूं… अपना सवाल बोलिए', v_think: 'आधिकारिक पेज जांच रहा हूं…', v_speak: 'बोल रहा हूं… रोकने के लिए टैप करें',
       v_tap: 'बोलने के लिए माइक पर टैप करें', v_stop: 'बोलना रोकें और सुनें', v_exit: 'वॉइस बंद करें',
       v_denied: 'माइक्रोफ़ोन की अनुमति बंद है। वॉइस मोड के लिए ब्राउज़र सेटिंग में अनुमति दें।',
@@ -89,9 +83,6 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
       f_consent: 'Main sahmat hoon ki AU Sahayak meri madad ke liye mera naam, mobile number aur email save kar sakta hai. Ye {days} din baad delete ho jaate hain.', err_consent: 'Aage badhne ke liye box tick karein.',
       f_slot: 'Call ke liye pasandida time (optional)', slot_none: 'Koi preference nahi', slot_morning: 'Subah', slot_afternoon: 'Dopahar', slot_evening: 'Shaam',
       thanks_name: 'Shukriya, {name}.', thanks_slot: 'Call ke liye aapka pasandida time ({slot}) note kar liya gaya hai.', hidden: '[details hidden]',
-      attach: 'Screenshot upload karein', img_ph: 'Is image ke baare mein sawal likhein (optional)', img_remove: 'Image hatayein', img_label: 'Image',
-      img_warn: 'Sirf kisi error ya notice ka screenshot bhejein. Card, Aadhaar, PAN, cheque, statement ya OTP ki photo kabhi upload na karein. Image ek baar padhi jaati hai aur save nahi hoti.',
-      img_type: 'Kripya PNG, JPEG ya WebP image chunein.', img_big: 'Ye image bahut badi hai. Kripya chhota screenshot chunein.', img_fail: 'Ye image khul nahi payi. Kripya doosri image try karein.',
       voice_mode: 'Voice mode', v_listen: 'Sun raha hoon… apna sawal boliye', v_think: 'Official pages check kar raha hoon…', v_speak: 'Bol raha hoon… rokne ke liye tap karein',
       v_tap: 'Bolne ke liye mic par tap karein', v_stop: 'Bolna rokein aur sunein', v_exit: 'Voice band karein',
       v_denied: 'Microphone ki permission block hai. Voice mode ke liye browser settings mein allow karein.',
@@ -111,7 +102,7 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
     '@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}',
     '@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}',
     '@keyframes dot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-4px);opacity:1}}',
-    '@media (max-width:480px){.panel{right:0!important;left:0!important;bottom:0;width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;border:0}}',
+    '@media (max-width:480px){.panel{right:0!important;left:0!important;bottom:0;width:100%;max-width:100%;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;border-radius:0;border:0;padding-bottom:env(safe-area-inset-bottom)}}',
     'header{background:radial-gradient(120% 140% at 0% 0%,#5a2bb0 0%,#3a1a78 45%,#2a1450 100%);color:#fff;padding:16px 14px 14px 16px;display:flex;gap:12px;align-items:center;position:relative}',
     'header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#f26b21,#ffb27a,#f26b21)}',
     'header .logo{position:relative;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ff8a45,#f26b21);color:#2a1450;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.2px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}',
@@ -195,11 +186,6 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
     '.foot a{color:var(--teal);font-weight:700;font-size:11.5px;text-decoration:none}.foot a:hover{text-decoration:underline}',
     '.consent{margin:0 12px 6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px}',
     '.consent button{margin:8px 6px 0 0}',
-    '.imgbar{display:flex;gap:10px;align-items:flex-start;margin:0 12px 6px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:13px;line-height:1.4}',
-    '.imgbar[hidden],.panel.gated .imgbar,.panel.voice .imgbar{display:none}',
-    '.imgbar img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none;border:1px solid var(--line);background:var(--bg)}',
-    '.imgbar .x{margin-left:auto;border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:20px;line-height:1;padding:0 4px;flex:none}',
-    '.msg.user img{display:block;max-width:180px;max-height:180px;border-radius:12px;margin-bottom:4px;background:#fff}',
     '.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}',
     '.gate{display:none;flex:1;overflow-y:auto;padding:16px 20px;background:var(--surface)}',
     '.panel.gated .gate{display:block}.panel.gated .log,.panel.gated .chatform,.panel.gated .consent{display:none}',
@@ -245,7 +231,9 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
     '@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,107,33,.55)}70%{box-shadow:0 0 0 16px rgba(242,107,33,0)}100%{box-shadow:0 0 0 0 rgba(242,107,33,0)}}',
     '.vbar .vtxt{flex:1;min-width:0}.vbar .vst{font-weight:700}.vbar .vheard{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.4em}',
     '.vbar .vexit{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:13px;font-weight:600;flex:none}',
-    '.vbar .vexit:hover{background:var(--surface)}'
+    '.vbar .vexit:hover{background:var(--surface)}',
+    '@media (max-width:480px){header{gap:8px;padding:12px 10px 12px 12px}header .logo{width:36px;height:36px;border-radius:12px}header h2{font-size:15px}.iconbtn{width:36px;height:36px}.vtoggle{gap:5px;padding:6px 8px}.log,.gate{min-height:0;padding:12px 10px}.msg{max-width:96%;padding:10px 12px}.msg.bot,.msg.calc{width:96%}.starters{grid-template-columns:1fr 1fr;gap:6px}.starter{font-size:13px;padding:9px}.panel .foot{padding:0 12px 8px}.panel .foot span:last-child{white-space:normal;overflow-wrap:anywhere}.vbar{gap:9px;padding:10px 12px}.orb{width:50px;height:50px}.vbar .vexit{padding:7px 10px}}',
+    '@media (max-width:360px){header{gap:6px;padding-left:9px;padding-right:8px}header .logo{width:32px;height:32px}header h2{font-size:14px}header p{display:none}.vtoggle{padding:6px}.vtoggle>span:not(.sw){display:none}.langbar{gap:3px;padding-left:8px;padding-right:8px}.langbar span{margin-right:1px}.langbar button{padding:4px 8px}.chatform{gap:5px;padding-left:8px;padding-right:8px}.field{padding-left:8px;gap:1px}.mic{width:32px;height:32px}.send{width:38px;height:38px}}'
   ].join('');
 
   function h(tag, attrs) {
@@ -271,7 +259,6 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
   }
   var ICON_MIC = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z|M19 11a7 7 0 0 1-14 0|M12 18v3';
   var ICON_SEND = 'M5 12h14|M13 6l6 6-6 6';
-  var ICON_IMG = 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z|M3 16l5-5 4 4 3-3 6 6|M15.5 9.5h.01';
   var STARTER_ICONS = ['\uD83C\uDFE6', '\uD83D\uDCB3', '\uD83D\uDCC4', '\uD83D\uDCB0', '\uD83D\uDCDE', '\uD83D\uDCC8', '\uD83C\uDFE0', '\uD83C\uDF0D'];
   function safeUrl(u) {
     try { var x = new URL(u, location.href); return (x.protocol === 'http:' || x.protocol === 'https:') ? x.href : null; } catch (e) { return null; }
@@ -326,14 +313,8 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
     panel.appendChild(consentBox);
     var input = h('input', { type: 'text', maxlength: '1000', autocomplete: 'off', enterkeyhint: 'send' });
     var micBtn = h('button', { class: 'mic', type: 'button', onclick: toggleMic }, svgIcon(ICON_MIC));
-    var fileIn = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', hidden: 'hidden', tabindex: '-1', 'aria-hidden': 'true',
-      onchange: function () { var f = fileIn.files && fileIn.files[0]; fileIn.value = ''; if (f) pickImage(f); } });
-    var imgBtn = h('button', { class: 'mic', type: 'button', onclick: function () { fileIn.click(); } }, svgIcon(ICON_IMG));
     var sendBtn = h('button', { class: 'send', type: 'submit' }, svgIcon(ICON_SEND));
-    var form = h('form', { class: 'chatform', onsubmit: function (e) { e.preventDefault(); submit(); } }, h('div', { class: 'field' }, input, imgBtn, micBtn, fileIn), sendBtn);
-    var imgThumb = h('img', { alt: '' }), imgWarn = h('div'), imgX = h('button', { class: 'x', type: 'button', text: '\u00d7', onclick: function () { clearImage(); input.focus(); } });
-    var imgBar = h('div', { class: 'imgbar', hidden: 'hidden', role: 'note' }, imgThumb, imgWarn, imgX);
-    panel.appendChild(imgBar);
+    var form = h('form', { class: 'chatform', onsubmit: function (e) { e.preventDefault(); submit(); } }, h('div', { class: 'field' }, input, micBtn), sendBtn);
     panel.appendChild(form);
     var vStatus = h('div', { class: 'vst', role: 'status', 'aria-live': 'polite' }), vHeard = h('div', { class: 'vheard' });
     var orb = h('button', { class: 'orb', type: 'button', onclick: function () { orbTap(); } }, svgIcon(ICON_MIC));
@@ -355,10 +336,8 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
       clearBtn.setAttribute('aria-label', T('clear')); clearBtn.title = T('clear');
       langLabel.textContent = T('langs') + ':'; langBtns.auto.textContent = T('auto');
       Object.keys(langBtns).forEach(function (k) { langBtns[k].setAttribute('aria-pressed', String(state.lang === k)); });
-      input.placeholder = T(pendingImg ? 'img_ph' : 'placeholder'); input.setAttribute('aria-label', input.placeholder);
+      input.placeholder = T('placeholder'); input.setAttribute('aria-label', input.placeholder);
       sendBtn.setAttribute('aria-label', T('send')); sendBtn.title = T('send'); micBtn.setAttribute('aria-label', T('mic')); micBtn.title = T('mic');
-      imgBtn.setAttribute('aria-label', T('attach')); imgBtn.title = T('attach'); imgX.setAttribute('aria-label', T('img_remove')); imgX.title = T('img_remove');
-      imgWarn.textContent = T('img_warn');
       humanBtn.textContent = T('human'); disc.textContent = T('disclaimer');
       gateTitle.textContent = T('gate_title'); gateSub.textContent = T('gate_sub');
       gateFields.name.label.textContent = T('f_name'); gateNote.textContent = T('gate_note');
@@ -375,10 +354,8 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
       var top = m.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 8;
       log.scrollTop = Math.min(top, log.scrollHeight);
     }
-    function addUser(text, img) {
-      var m = h('div', { class: 'msg user' });
-      if (img) m.appendChild(h('img', { src: img, alt: T('img_label') }));
-      if (text) m.appendChild(document.createTextNode(text));
+    function addUser(text) {
+      var m = h('div', { class: 'msg user', text: text });
       log.appendChild(m); scrollEnd();
     }
 
@@ -388,14 +365,25 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
     try { var saved = JSON.parse(sessionStorage.getItem(HKEY) || '[]'); if (Array.isArray(saved)) hist = saved.slice(-24); } catch (e) { /* storage blocked */ }
     function saveHist() { hist = hist.slice(-24); try { sessionStorage.setItem(HKEY, JSON.stringify(hist)); } catch (e) { /* quota or blocked */ } }
     function slim(resp) { var c = {}; Object.keys(resp).forEach(function (k) { if (k !== 'trace') c[k] = resp[k]; }); return c; }
+    function normalizeSearchOnly(resp) {
+      if (!resp || resp.status !== 'search_only') return;
+      var intro = { en: 'Here are the most relevant official pages:', hi: 'सबसे प्रासंगिक आधिकारिक पेज:',
+        hinglish: 'Sabse relevant official pages:' }[resp.language] || 'Here are the most relevant official pages:';
+      resp.answer = intro;
+      resp.blocks = [{ t: 'text', text: intro }];
+    }
     function restore() {
       state.greeted = true;
-      hist.forEach(function (e) { if (e.u !== undefined) log.appendChild(h('div', { class: 'msg user', text: e.u })); else if (e.b) renderBot(e.b, true); });
+      hist.forEach(function (e) {
+        if (e.u !== undefined) log.appendChild(h('div', { class: 'msg user', text: e.u }));
+        else if (e.b) { normalizeSearchOnly(e.b); renderBot(e.b, true); }
+      });
+      saveHist();
       scrollEnd();
     }
     function newChat() {
       state.gen++; state.busy = false; state.token = null; state.greeted = false;
-      hist = []; saveHist(); log.textContent = ''; consentBox.textContent = ''; clearImage();
+      hist = []; saveHist(); log.textContent = ''; consentBox.textContent = '';
       if (!state.gated) greet();
       if (voice.on) vListen();
     }
@@ -420,68 +408,24 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
       });
     }
 
-    // ---- image questions: re-encoded in the browser (drops EXIF/GPS, shrinks), kept in memory only, never in history ----
-    var IMG_TYPES = /^image\/(png|jpeg|webp)$/, IMG_MAX_IN = 15 * 1024 * 1024, IMG_MAX_OUT = 3 * 1024 * 1024 - 4096, IMG_SIDE = 1600;
-    var pendingImg = null;
-    function prepImage(file) {
-      return new Promise(function (resolve, reject) {
-        if (!IMG_TYPES.test(file.type || '')) return reject(new Error('img_type'));
-        if (file.size > IMG_MAX_IN) return reject(new Error('img_big'));
-        var url = URL.createObjectURL(file), im = new Image();
-        im.onload = function () {
-          URL.revokeObjectURL(url);
-          var w = im.naturalWidth, ht = im.naturalHeight, side = IMG_SIDE, q = 0.85;
-          if (!w || !ht) return reject(new Error('img_fail'));
-          for (var i = 0; i < 4; i++) {
-            var s = Math.min(1, side / Math.max(w, ht)), c = document.createElement('canvas');
-            c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(ht * s));
-            var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(im, 0, 0, c.width, c.height);
-            var out = c.toDataURL('image/jpeg', q);
-            if (out.length * 0.75 <= IMG_MAX_OUT) return resolve(out);
-            side = Math.round(side * 0.75); q = 0.75;
-          }
-          reject(new Error('img_big'));
-        };
-        im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('img_fail')); };
-        im.src = url;
-      });
-    }
-    function pickImage(file) {
-      prepImage(file).then(function (data) {
-        pendingImg = data; imgThumb.src = data; imgBar.hidden = false; applyChrome(); input.focus();
-      }, function (e) {
-        clearImage();
-        log.appendChild(h('div', { class: 'msg bot', role: 'alert', text: T(e.message) })); scrollEnd();
-      });
-    }
-    function clearImage() { pendingImg = null; imgThumb.removeAttribute('src'); imgBar.hidden = true; applyChrome(); }
-    input.addEventListener('paste', function (e) {
-      var items = (e.clipboardData && e.clipboardData.items) || [];
-      for (var i = 0; i < items.length; i++) {
-        if (items[i].kind === 'file' && IMG_TYPES.test(items[i].type)) { e.preventDefault(); pickImage(items[i].getAsFile()); return; }
-      }
-    });
-
     // ---- sending --------------------------------------------------------------------------------
     function submit() {
       var v = input.value.trim();
-      if (pendingImg) { var img = pendingImg; input.value = ''; clearImage(); send(v, false, img); return; }
       if (v) { input.value = ''; send(v); }
     }
     var CALC_RE = /\b(?:(emi|fd|fixed deposit)\s+calc(?:ulator)?|calculate\s+(?:my\s+)?(emi|maturity))\b/i;
-    function send(text, isRetry, img) {
+    function send(text, isRetry) {
       if (state.busy) return;
       if (voice.on) { vStop(); vPhase('thinking'); }
-      if (!isRetry && !img && CALC_RE.test(text)) { addUser(text); openCalc(/fd|fixed|maturity/i.test(text) ? 'fd' : 'emi'); if (voice.on) vListen(); return; }
+      if (!isRetry && CALC_RE.test(text)) { addUser(text); openCalc(/fd|fixed|maturity/i.test(text) ? 'fd' : 'emi'); if (voice.on) vListen(); return; }
       state.busy = true;
-      var gen = state.gen, uEntry = { u: img ? (text ? text + ' ' : '') + '[' + T('img_label') + ']' : text };  // the image itself is never stored
-      if (!isRetry) { addUser(text, img); hist.push(uEntry); saveHist(); }
+      var gen = state.gen, uEntry = { u: text };
+      if (!isRetry) { addUser(text); hist.push(uEntry); saveHist(); }
       var typing = h('div', { class: 'msg bot typing', role: 'status', 'aria-label': T('thinking') }, h('i'), h('i'), h('i')); log.appendChild(typing); scrollEnd();
       var lang = state.lang === 'auto' ? null : state.lang;
-      call(img ? '/v1/chat/image' : '/v1/chat', img ? { image: img, message: text, lang: lang } : { message: text, lang: lang })
+      call('/v1/chat', { message: text, lang: lang })
         .then(function (r) {
           if (r.status === 429) throw new Error('ratelimit');
-          if (r.status === 413) throw new Error('img_big');
           if (!r.ok) throw new Error('http');
           return r.json();
         })
@@ -489,7 +433,8 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
           typing.remove();
           if (gen !== state.gen) return;  // New chat was pressed while this was in flight
           state.uiLang = resp.language || state.uiLang; applyChrome();
-          if (resp.pii_masked && resp.pii_masked.length) { uEntry.u = img ? '[' + T('img_label') + ']' : T('hidden'); saveHist(); }  // never keep sensitive numbers in storage
+          normalizeSearchOnly(resp);
+          if (resp.pii_masked && resp.pii_masked.length) { uEntry.u = T('hidden'); saveHist(); }
           hist.push({ b: slim(resp) }); saveHist();
           renderBot(resp);
           if (voice.on) vSpeak(resp);
@@ -497,8 +442,8 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
         .catch(function (e) {
           typing.remove();
           if (gen !== state.gen) return;
-          var err = h('div', { class: 'msg bot', role: 'alert' }, h('p', { text: e.message === 'ratelimit' ? T('ratelimit') : e.message === 'img_big' ? T('img_big') : T('error') }),
-            h('div', { class: 'acts' }, h('button', { type: 'button', text: T('retry'), onclick: function () { err.remove(); send(text, true, img); } })));
+          var err = h('div', { class: 'msg bot', role: 'alert' }, h('p', { text: e.message === 'ratelimit' ? T('ratelimit') : T('error') }),
+            h('div', { class: 'acts' }, h('button', { type: 'button', text: T('retry'), onclick: function () { err.remove(); send(text, true); } })));
           log.appendChild(err); scrollEnd();
           if (voice.on) vListen();
         })
@@ -603,6 +548,7 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
       return d;
     }
     function renderBot(resp, restoring) {
+      normalizeSearchOnly(resp);
       var msg = h('div', { class: 'msg bot', tabindex: '-1' });
       var label = T(resp.status) !== resp.status ? T(resp.status) : null;
       if (label && resp.status !== 'info') msg.appendChild(h('div', { class: 'badge ' + resp.status, text: (resp.status === 'verified' ? '✓ ' : '') + label }));
@@ -628,8 +574,12 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
       if (officialUrl && cat !== 'invalid' && (resp.status === 'abstained' || resp.status === 'routed' || resp.status === 'refused')) {
         msg.appendChild(h('div', { class: 'links' }, linkCard(officialUrl, T('site') + ' (au.bank.in)')));
       }
-      // Proof Cards only for questions answered from AU pages; invalid and handoff replies never carry them.
-      if ((!cat || cat === 'answered') && resp.citations && resp.citations.length) msg.appendChild(proofCards(resp.citations));
+      // Search-only replies are source results, so show their citations even though their category is chat.
+      if (resp.citations && resp.citations.length && (resp.status === 'search_only' || !cat || cat === 'answered')) {
+        var proof = proofCards(resp.citations);
+        if (resp.status === 'search_only') proof.open = true;
+        msg.appendChild(proof);
+      }
       if (resp.suggestions && resp.suggestions.length) msg.appendChild(chipRow(resp.suggestions));
       if (!restoring && cat !== 'invalid' && (resp.status === 'verified' || resp.status === 'partial' || resp.status === 'abstained')) msg.appendChild(feedback(resp));
       var acts = actions(resp);

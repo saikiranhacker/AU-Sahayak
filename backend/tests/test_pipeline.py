@@ -96,6 +96,15 @@ def test_routes_and_refusals(ask):
     assert "can't transfer money" in transfer["answer"]
 
 
+def test_emergency_route_does_not_show_ambulance_number_or_offtopic_suggestions(ask):
+    for question in ("please call ambulance", "please call police"):
+        r = ask(question)
+        assert r["status"] == "info" and r["category"] == "emergency"
+        assert "local emergency services" in r["answer"]
+        assert "112" not in r["answer"] and "108" not in r["answer"]
+        assert not r["suggestions"]
+
+
 def test_unanswerable_abstains_with_closest_page(ask):
     r = ask("What is the home loan interest rate?")
     assert r["status"] == "abstained" and not r["blocks"] or r["status"] == "abstained"
