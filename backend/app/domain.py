@@ -27,8 +27,9 @@ PAGE_TYPE_RANK = {
     "archive": 5,
     "generic": 4.5,
 }
-# review age in days (deck: 90 days for rates and charges, 365 for FAQs and everything else)
-REVIEW_AGE_DAYS = {"charges_schedule": 90, "interest_rates": 90}
+# Rates and charge schedules do not expire just because a fixed number of days passed.
+# Their currentness is determined by an explicit expiry or fact-level effective period.
+REVIEW_AGE_DAYS = {}
 DEFAULT_REVIEW_AGE = 365
 
 

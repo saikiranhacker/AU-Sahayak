@@ -1,8 +1,10 @@
 """Conflict detection: same fact (product + topic), different value across pages."""
 from __future__ import annotations
 
+from datetime import date
+
 from ..domain import doc_item_key, rank_label
-from ..textutil import extract_numbers, norm_quote
+from ..textutil import extract_numbers, norm_quote, parse_date
 
 CHECKED_TOPICS = ("documents", "min_balance", "interest", "eligibility", "fees")
 
@@ -19,22 +21,31 @@ def fact_signature(topic: str, facts: list[dict]) -> frozenset:
     return frozenset(norm_quote(f["value"]) for f in facts)
 
 
-def group_current_facts(chunks: list[dict]) -> dict[tuple, dict[str, list]]:
+def group_current_facts(chunks: list[dict], today: date | None = None) -> dict[tuple, dict[str, list]]:
     """(product, topic) -> chunk_id -> facts, for current (not archived) chunks only."""
+    today = today or date.today()
     groups: dict[tuple, dict[str, list]] = {}
     for ch in chunks:
         if ch["rank"] >= 5:
             continue
         for f in ch["facts"]:
             if f.get("product") and f.get("topic") in CHECKED_TOPICS:
+                effective_date = parse_date(ch.get("effective_from") or ch.get("published"))
+                if effective_date and effective_date > today:
+                    continue
+                period_end = parse_date(f.get("effective_to") or ch.get("effective_to") or ch.get("expiry"))
+                if period_end and period_end < today:
+                    continue
+                if f.get("topic") == "interest" and not extract_numbers(str(f.get("value") or "")):
+                    continue  # promotional rate language is not a competing published rate
                 groups.setdefault((f["product"], f["topic"]), {}).setdefault(ch["id"], []).append(f)
     return groups
 
 
-def detect_conflicts(chunks: list[dict]) -> list[dict]:
+def detect_conflicts(chunks: list[dict], today: date | None = None) -> list[dict]:
     by_id = {c["id"]: c for c in chunks}
     out: list[dict] = []
-    for (product, topic), per_chunk in sorted(group_current_facts(chunks).items()):
+    for (product, topic), per_chunk in sorted(group_current_facts(chunks, today).items()):
         # one signature per source *page*, using the best chunk of that page
         per_page: dict[str, tuple[dict, frozenset, list]] = {}
         for cid, facts in per_chunk.items():
@@ -45,12 +56,22 @@ def detect_conflicts(chunks: list[dict]) -> list[dict]:
                 per_page[ch["url"]] = (ch, sig, facts)
         if len({v[1] for v in per_page.values()}) < 2:
             continue
-        ordered = sorted(per_page.values(), key=lambda v: (v[0]["rank"], v[0]["url"]))
+        def currentness_key(item):
+            source = item[0]
+            effective = parse_date(source.get("effective_from") or source.get("published"))
+            return source["rank"], -(effective.toordinal() if effective else 0), source["url"]
+
+        ordered = sorted(per_page.values(), key=currentness_key)
         best_ch, best_sig, _ = ordered[0]
         differing = [v for v in ordered[1:] if v[1] != best_sig]
         if not differing:
             continue
-        same_rank = any(v[0]["rank"] == best_ch["rank"] for v in differing)
+        best_date = parse_date(best_ch.get("effective_from") or best_ch.get("published"))
+        same_rank = any(
+            v[0]["rank"] == best_ch["rank"]
+            and (topic != "interest" or parse_date(v[0].get("effective_from") or v[0].get("published")) == best_date)
+            for v in differing
+        )
         out.append({
             "id": f"{product}:{topic}",
             "product": product, "topic": topic,

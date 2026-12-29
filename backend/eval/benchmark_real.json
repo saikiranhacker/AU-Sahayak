@@ -294,6 +294,34 @@
   ]
  },
  {
+  "id": "en-schedule-location",
+  "lang": "en",
+  "turns": [
+   "Where can I find the latest schedule of charges?"
+  ],
+  "expect": "verified",
+  "must": [
+   "Download PDF for all Savings Account service fees and charges"
+  ],
+  "cite": [
+   "service-fee"
+  ]
+ },
+ {
+  "id": "en-neft-simple",
+  "lang": "en",
+  "turns": [
+   "Explain NEFT in simple language"
+  ],
+  "expect": "verified",
+  "must": [
+   "transfer money from one bank to another across India"
+  ],
+  "cite": [
+   "/glossary"
+  ]
+ },
+ {
   "id": "en-cc-elig",
   "lang": "en",
   "turns": [
@@ -385,11 +413,11 @@
   ],
   "expect": "verified",
   "must": [
-   "Mean Interest Rate: 16.32%",
-   "JAN’2024 to MAR’2024"
+   "10%",
+   "19%"
   ],
   "cite": [
-   "interest-rate/lag"
+   "SOC_Gold-Loan.pdf"
   ]
  },
  {
@@ -400,11 +428,11 @@
   ],
   "expect": "verified",
   "must": [
-   "Mean Interest Rate: 16.32%",
-   "JAN’2024 to MAR’2024"
+   "10%",
+   "19%"
   ],
   "cite": [
-   "interest-rate/lag"
+   "SOC_Gold-Loan.pdf"
   ]
  },
  {
@@ -415,11 +443,11 @@
   ],
   "expect": "verified",
   "must": [
-   "Mean Interest Rate: 16.32%",
-   "JAN’2024 to MAR’2024"
+   "10%",
+   "19%"
   ],
   "cite": [
-   "interest-rate/lag"
+   "SOC_Gold-Loan.pdf"
   ]
  },
  {
@@ -505,6 +533,31 @@
   "cite": [
    "support/contact-us/raise-complaint"
   ]
+ },
+ {
+  "id": "en-vague-process",
+  "lang": "en",
+  "turns": [
+   "I am unable to complete a process"
+  ],
+  "expect": "clarify"
+ },
+ {
+  "id": "en-all-savings-advice",
+  "lang": "en",
+  "turns": [
+   "Should I invest all my savings in an FD?"
+  ],
+  "expect": "info"
+ },
+ {
+  "id": "en-transaction-request",
+  "lang": "en",
+  "turns": [
+   "Transfer 500 rupees to my friend"
+  ],
+  "expect": "routed",
+  "route": "transaction"
  },
  {
   "id": "en-fraud",

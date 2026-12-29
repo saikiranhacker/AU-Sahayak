@@ -1,8 +1,8 @@
 from copy import deepcopy
 from datetime import date, timedelta
 
-from app.generate import generate
-from app.retrieval import Retriever
+from app.generate import generate, generate_compare
+from app.retrieval import Hit, Retriever
 from app.verify import verify, verify_claim
 
 
@@ -27,12 +27,16 @@ def test_languages(ask):
 def test_neft_simple_explanation(ask):
     r = ask("Explain NEFT in simple language")
     assert r["status"] == "verified" and "send money" in r["answer"] and r["citations"]
+    cited = {c["url"] for c in r["citations"]}
+    assert any(h["url"] in cited for h in r["trace"]["retrieval"]["hits"][:5])
 
 
 def test_schedule_of_charges_question(ask):
     r = ask("Where can I find the latest schedule of charges?")
     assert r["status"] == "verified" and "01 October 2026" in r["answer"]
     assert any("schedule-of-charges" in c["url"] for c in r["citations"])
+    cited = {c["url"] for c in r["citations"]}
+    assert any(h["url"] in cited for h in r["trace"]["retrieval"]["hits"][:5])
 
 
 def test_typos_and_hinglish(ask):
@@ -147,10 +151,55 @@ def test_verifier_rejects_failed_link(pipeline):
     assert not rep.ok
 
 
-def test_verifier_rejects_stale_interest_rate(pipeline):
-    st, d = _draft(pipeline)
-    source = deepcopy(st.retriever.by_id[d.claims[0]["chunk_id"]])
-    source["page_type"] = "interest_rates"
-    source["effective_from"] = (date.today() - timedelta(days=91)).isoformat()
-    rep = verify_claim(d.claims[0], Retriever([source]), today=date.today(), link_ok=lambda _: True)
+def _date_check_claim(effective_to=None):
+    source = {"id": "rate-source", "url": "https://www.au.bank.in/rates", "title": "Rates",
+              "breadcrumb": ["Rates"], "product": "au-home-loan", "text": "Interest rate: 12.99%",
+              "rank": 1, "page_type": "interest_rates", "facts": [{"topic": "interest"}],
+              "effective_from": (date.today() - timedelta(days=730)).isoformat()}
+    claim = {"id": "c1", "chunk_id": "rate-source", "label": "Interest rate", "value": "12.99%",
+             "text": "12.99%", "quote": "Interest rate: 12.99%", "topic": "interest",
+             "effective_to": effective_to}
+    return claim, Retriever([source])
+
+
+def test_verifier_accepts_old_interest_rate_without_explicit_expiry():
+    claim, retriever = _date_check_claim()
+    rep = verify_claim(claim, retriever, today=date.today(), link_ok=lambda _: True)
+    assert rep["status"] == "verified" and rep["checks"]["date_ok"]
+
+
+def test_verifier_rejects_rate_with_explicitly_ended_period():
+    claim, retriever = _date_check_claim((date.today() - timedelta(days=1)).isoformat())
+    rep = verify_claim(claim, retriever, today=date.today(), link_ok=lambda _: True)
     assert rep["status"] == "unsupported" and not rep["checks"]["date_ok"]
+
+
+def test_generator_omits_ended_rate_rows_but_keeps_current_rows():
+    chunk = {"id": "rate-source#s0", "url": "https://www.au.bank.in/rates", "title": "AU Home Loan Rates",
+             "breadcrumb": ["Home Loan Rates"], "product": "au-home-loan", "text": "Salaried: 9.99% onwards\n"
+             "Min. Rate of Interest: 9.99%", "rank": 1, "page_type": "interest_rates", "facts": [
+                 {"id": "current", "kind": "row", "label": "Salaried", "value": "9.99% onwards",
+                  "quote": "Salaried: 9.99% onwards", "topic": "interest", "product": "au-home-loan"},
+                 {"id": "historical", "kind": "row", "label": "Min. Rate of Interest", "value": "9.99%",
+                  "quote": "Min. Rate of Interest: 9.99%", "topic": "interest", "product": "au-home-loan",
+                  "effective_to": (date.today() - timedelta(days=1)).isoformat()}]}
+    draft = generate([Hit(chunk)], topic="interest", product="au-home-loan", category="loans",
+                     query_original="home loan interest rate", query_normalized="home loan interest rate",
+                     today=date.today())
+    assert [claim["fact_id"] for claim in draft.claims] == ["current"]
+
+
+def test_compare_generator_omits_ended_rate_rows():
+    def rate(chunk_id, url, product, label, value, *, effective_to=None):
+        quote = f"{label}: {value}"
+        return {"id": chunk_id, "url": url, "title": f"{product} Interest Rates", "breadcrumb": ["Rates"],
+                "product": product, "text": quote, "rank": 1, "page_type": "interest_rates", "facts": [
+                    {"id": chunk_id + "/f0", "kind": "row", "label": label, "value": value, "quote": quote,
+                     "topic": "interest", "product": product, "effective_to": effective_to}]}
+    chunks = [rate("home#s0", "https://au.test/home", "au-home-loan", "Salaried", "9.99% onwards"),
+              rate("home#s1", "https://au.test/home", "au-home-loan", "Old maximum", "18.99%",
+                   effective_to=(date.today() - timedelta(days=1)).isoformat()),
+              rate("gold#s0", "https://au.test/gold", "au-gold-loan", "Minimum", "10%")]
+    draft = generate_compare(Retriever(chunks), ["au-home-loan", "au-gold-loan"], ["interest"],
+                             today=date.today())
+    assert all(claim["label"] != "Old maximum" for claim in draft.claims)

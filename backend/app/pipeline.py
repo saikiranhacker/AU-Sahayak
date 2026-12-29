@@ -533,6 +533,7 @@ class Pipeline:
             query_n = f"{query_n} {domain.TOPIC_WORDS['support']} unable complete process grievance"
         hits = retr.hybrid(u.original, query_n, k=6, product=product, topic=u.topic, category=u.category)
         glossary_chunks = self._glossary_chunks(retr, u) if u.definition else []
+        priority_chunks = list(glossary_chunks)
         if glossary_chunks:
             have = {h.chunk["id"] for h in hits}
             hits = hits + [Hit(c) for c in glossary_chunks if c["id"] not in have]
@@ -554,7 +555,16 @@ class Pipeline:
                     or (re.match(r"download\s+pdf\s+for\b", str(f.get("value") or "").strip(), re.I)
                         and "old" not in str(f.get("value") or "").lower()))
                 for f in c["facts"])]
+            priority_chunks.extend(schedule_chunks)
             hits = hits + [Hit(c) for c in schedule_chunks if c["id"] not in have]
+        if priority_chunks:
+            # Exact glossary-term matches and the current official charges schedule are deterministic
+            # retrievals. Put them ahead of generic lexical neighbors while retaining their scored Hit
+            # objects when they were already in the hybrid results.
+            hit_by_id = {h.chunk["id"]: h for h in hits}
+            promoted = [hit_by_id.get(c["id"], Hit(c)) for c in priority_chunks]
+            promoted_ids = {h.chunk["id"] for h in promoted}
+            hits = promoted + [h for h in hits if h.chunk["id"] not in promoted_ids]
         resp["trace"]["retrieval"] = {"confidence": round(conf, 3), "hits": [h.brief() for h in hits[:5]]}
         if u.topic == "interest" and hits:  # a rate table is numbers, so it ranks low lexically: pull in the whole table page
             have = {h.chunk["id"] for h in hits}
@@ -589,7 +599,8 @@ class Pipeline:
         exclude: set[str] = set()
         for attempt in range(2):
             draft = generate(hits, topic=u.topic, product=product, category=category,
-                             query_original=u.original, query_normalized=query_n, exclude=exclude, published=published)
+                             query_original=u.original, query_normalized=query_n, exclude=exclude, published=published,
+                             today=today)
             if low_conf and not (draft.topic == "faq" and draft.claims and all(
                     retr.by_id[c["chunk_id"]]["page_type"] == "support"
                     or (u.definition and retr.by_id[c["chunk_id"]]["page_type"] == "faq")
@@ -610,7 +621,8 @@ class Pipeline:
         draft, rep = max(attempts, key=lambda a: (a[1].ok, len(a[1].supported_ids())))
         if not rep.supported_ids():
             stale_rate = u.topic == "interest" and any(
-                "freshness window" in problem for result in rep.results.values() for problem in result["problems"])
+                "rate/charge period has ended" in problem
+                for result in rep.results.values() for problem in result["problems"])
             if stale_rate:
                 return self._abstain(resp, lang, hits, "stale_rate", gaps=rep.gaps)
             return self._abstain(resp, lang, hits, "not_found", gaps=rep.gaps)
@@ -817,7 +829,7 @@ class Pipeline:
         exclude: set[str] = set()
         attempts = []
         for _ in range(2):
-            draft = generate_compare(retr, products, topics, exclude)
+            draft = generate_compare(retr, products, topics, exclude, today=today)
             if not draft.claims:
                 break
             rep = verify(draft, retr, st.conflicts, today=today, link_ok=link_ok,

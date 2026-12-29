@@ -1,7 +1,10 @@
 import tempfile
+from datetime import date
 from pathlib import Path
 
 from app.guard import looks_like_injection
+from app.ingest.conflicts import detect_conflicts
+from app.ingest.chunker import build_chunks, page_flags, parse_html
 from app.ingest.indexer import IndexStore, run_crawl
 from app.sample_server import start_sample_server
 from app.config import SAMPLE_SITE_DIR
@@ -47,6 +50,51 @@ def test_conflicts_detected(store):
     types = {(c["type"], c["product"]) for c in store.active_index()["conflicts"]}
     assert ("same_rank", "au-royale-savings-account") in types
     assert ("outranked", "au-digital-savings-account") in types
+
+
+def test_explicitly_ended_rate_does_not_conflict_with_current_official_rate():
+    def rate(url, effective, value, effective_to=None):
+        return {"id": url, "url": url, "title": "Official rate page", "rank": 1,
+                "page_type": "interest_rates", "effective_from": effective, "published": None,
+                "facts": [{"id": f"{url}:rate", "product": "au-gold-loan", "topic": "interest",
+                           "kind": "row", "label": "Interest rate", "value": value,
+                           "effective_to": effective_to}]}
+
+    chunks = [rate("https://www.au.bank.in/interest-rate/lag", "2024-01-01", "12.99%", "2024-03-31"),
+              rate("https://www.au.bank.in/SOC_Gold-Loan.pdf", "2026-12-10", "10% to 19%"),
+              {"id": "product-copy", "url": "https://www.au.bank.in/personal-banking/gold-loan", "rank": 2,
+               "page_type": "product", "effective_from": None,
+               "facts": [{"id": "product-copy:rate", "product": "au-gold-loan", "topic": "interest",
+                          "kind": "sentence", "label": "Interest rates", "value": "Get lower interest rates"}]}]
+    assert not [c for c in detect_conflicts(chunks, today=date(2026, 12, 29))
+                if c["product"] == "au-gold-loan" and c["topic"] == "interest"]
+
+    # An old effective date with no explicit end remains eligible, even when it is years old.
+    old_open_ended = rate("https://www.au.bank.in/interest-rate/old", "2024-01-01", "12.99%")
+    current = rate("https://www.au.bank.in/SOC_Gold-Loan.pdf", "2026-12-10", "10% to 19%")
+    rate_conflict = next(c for c in detect_conflicts([old_open_ended, current], today=date(2026, 12, 29))
+                         if c["product"] == "au-gold-loan" and c["topic"] == "interest")
+    assert rate_conflict["type"] == "outranked"
+    assert rate_conflict["winner_url"] == current["url"]
+
+
+def test_rate_page_has_no_arbitrary_review_age_and_marks_ended_table_rows():
+    page = parse_html("""<html><head><meta name="au:page-type" content="interest_rates">
+      <meta name="au:product" content="au-home-loan"><meta name="au:effective-from" content="2025-01-01">
+      <meta name="au:reviewed" content="2025-01-01"></head><body><h2>Home Loan</h2>
+      <table><tr><th>Segment</th><th>Rate</th></tr><tr><td>Salaried</td><td>9.99% onwards</td></tr></table>
+      <h3>Historical rates</h3><p>Rates offered during the period Jan’2025 to Mar’2025</p>
+      <table><tr><th>Type of Interest</th><th>Rate</th></tr>
+      <tr><td>Min. Rate of Interest</td><td>9.99%</td></tr>
+      <tr><td>Max. Rate of Interest</td><td>18.99%</td></tr></table></body></html>""")
+    chunks, info = build_chunks("https://www.au.bank.in/interest-rate/ahl", page,
+                                last_crawled="2026-12-29", today=date(2026, 12, 29))
+    facts = [f for c in chunks for f in c["facts"]]
+    salaried = next(f for f in facts if f["label"] == "Salaried")
+    historical = [f for f in facts if f["label"] in ("Min. Rate of Interest", "Max. Rate of Interest")]
+    assert "effective_to" not in salaried
+    assert historical and all(f["effective_to"] == "2025-03-31" for f in historical)
+    assert "stale_review" not in page_flags(info, date(2026, 12, 29))
 
 
 def test_missing_page_is_reported_not_fatal(store):

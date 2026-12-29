@@ -324,7 +324,7 @@ def _crawl(store: IndexStore, seeds, fetcher: Fetcher, robots: Robots, force: bo
             all_chunks.append(c)
     crawl["failed"] = len(failed)
 
-    conflicts = detect_conflicts(all_chunks)
+    conflicts = detect_conflicts(all_chunks, today=today)
     for p in pages.values():
         if "undated" in p.get("flags", []):
             conflicts.append({"id": f"undated:{p['url']}", "type": "undated", "status": "needs_review",

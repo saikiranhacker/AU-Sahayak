@@ -94,9 +94,9 @@ T: dict[str, dict[str, str]] = {
         "hi": "आप AU की कौन-सी प्रक्रिया पूरी नहीं कर पा रहे हैं—खाता खोलना, KYC, या AU 0101 ऐप का कोई काम? चरण या त्रुटि बताएं, लेकिन OTP, PIN या पासवर्ड साझा न करें। ऐप में मदद के लिए AU 0101 में Help and Support खोलें या 1800 1200 1200 पर कॉल करें।",
         "hinglish": "AU ka kaunsa process complete nahi ho raha—account opening, KYC, ya AU 0101 app ka koi kaam? Step ya error batayein, par OTP, PIN ya password share na karein. App help ke liye AU 0101 mein Help and Support kholein ya 1800 1200 1200 par call karein."},
     "stale_rate": {
-        "en": "The rate information I found is too old to confirm as current. Please check AU's official Interest Rates page or contact AU for the latest rate.",
-        "hi": "मुझे मिली ब्याज दर की जानकारी इतनी पुरानी है कि मैं उसे मौजूदा नहीं बता सकता। नवीनतम दर के लिए AU का आधिकारिक Interest Rates पेज देखें या AU से संपर्क करें।",
-        "hinglish": "Mujhe mili rate information itni purani hai ki main ise current confirm nahi kar sakta. Latest rate ke liye AU ka official Interest Rates page dekhein ya AU se contact karein."},
+        "en": "The official rate period I found has ended, so I can't confirm it as current. Please check AU's official Interest Rates page or contact AU for the latest rate.",
+        "hi": "मुझे मिली आधिकारिक ब्याज दर की अवधि समाप्त हो चुकी है, इसलिए मैं इसे मौजूदा नहीं बता सकता। नवीनतम दर के लिए AU का आधिकारिक Interest Rates पेज देखें या AU से संपर्क करें।",
+        "hinglish": "Mujhe mili official rate period khatam ho chuki hai, isliye main ise current confirm nahi kar sakta. Latest rate ke liye AU ka official Interest Rates page dekhein ya AU se contact karein."},
     "route_scope": {
         "en": "I can only answer about AU Small Finance Bank, using AU's official pages. For other banks, please check their own websites.",
         "hi": "मैं केवल AU स्मॉल फाइनेंस बैंक के बारे में, AU के आधिकारिक पेजों से जवाब दे सकता हूं। अन्य बैंकों की जानकारी के लिए कृपया उनकी अपनी वेबसाइट देखें।",

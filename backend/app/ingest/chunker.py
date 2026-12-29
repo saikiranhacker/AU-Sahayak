@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import re
+from calendar import monthrange
 from dataclasses import dataclass, field
+from datetime import datetime, date
 from html.parser import HTMLParser
 from urllib.parse import urljoin
 
@@ -121,6 +123,42 @@ def parse_html(html: str) -> ParsedPage:
 
 _LABEL_RE = re.compile(r"^([^:]{2,45}):\s+(.+)$")
 _RATE_PERIOD = re.compile(r"\brates? offered\b.*\bduring the period\b", re.I)
+_DATE_TOKEN = (r"(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|"
+               r"\d{1,2}[-/][A-Za-z]{3,9}[-/]\d{4}|\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4}|"
+               r"[A-Za-z]{3,9}[^A-Za-z0-9]{0,5}\d{4})")
+_DATE_RANGE = re.compile(rf"({_DATE_TOKEN})\s*(?:to|through|till|until|up to|upto|[-–—])\s*({_DATE_TOKEN})", re.I)
+_EFFECTIVE_START = re.compile(r"\b(?:effective|applicable)\s+(?:from|date)\b|\bw\.?e\.?f\.?\b", re.I)
+_MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September",
+                "October", "November", "December")
+_MONTHS = {alias: n for n, name in enumerate(_MONTH_NAMES, 1) for alias in (name.lower(), name[:3].lower())}
+
+
+def _period_date(value: str, *, end: bool = False) -> date | None:
+    """Parse common date forms used in official rate/charge period statements."""
+    value = re.sub(r"(\d)(?:st|nd|rd|th)\b", r"\1", value.strip(), flags=re.I)
+    normalized = re.sub(r"[^A-Za-z0-9./-]", " ", value).strip()
+    for fmt in ("%Y-%m-%d", "%d-%m-%Y", "%d/%m/%Y", "%d.%m.%Y", "%d-%m-%y", "%d/%m/%y",
+                "%d.%m.%y", "%d %b %Y", "%d %B %Y", "%d-%b-%Y", "%d-%B-%Y",
+                "%d/%b/%Y", "%d/%B/%Y"):
+        try:
+            return datetime.strptime(normalized, fmt).date()
+        except ValueError:
+            pass
+    month_year = re.fullmatch(r"([A-Za-z]{3,9})\s*(\d{4})", normalized)
+    if month_year:
+        month = _MONTHS.get(month_year.group(1).lower())
+        if month:
+            year = int(month_year.group(2))
+            return date(year, month, monthrange(year, month)[1] if end else 1)
+    return parse_date(normalized)
+
+
+def _explicit_period_end(text: str) -> str | None:
+    match = _DATE_RANGE.search(text)
+    if not match:
+        return None
+    end = _period_date(match.group(2), end=True)
+    return end.isoformat() if end else None
 
 
 def _fact(chunk_id: str, n: int, **kw) -> dict:
@@ -133,12 +171,14 @@ def build_chunks(url: str, page: ParsedPage, *, last_crawled: str, today=None) -
     page_type = meta.get("page-type", "generic")
     canonical = urljoin(url, page.canonical) if page.canonical else url
     expiry = meta.get("expiry") or None
-    rank = rank_for(page_type, expiry, today)
+    effective_to = meta.get("effective-to") or None
+    rank = rank_for(page_type, expiry or effective_to, today)
     page_product = meta.get("product") or None
     base = {
         "url": canonical, "canonical_url": canonical, "title": page.title, "page_type": page_type,
         "rank": rank, "published": meta.get("published"), "effective_from": meta.get("effective-from"),
-        "expiry": expiry, "reviewed": meta.get("reviewed"), "doc_version": meta.get("doc-version"),
+        "effective_to": effective_to, "expiry": expiry,
+        "reviewed": meta.get("reviewed"), "doc_version": meta.get("doc-version"),
         "last_crawled": last_crawled, "lang": page.lang,
     }
 
@@ -167,6 +207,7 @@ def build_chunks(url: str, page: ParsedPage, *, last_crawled: str, today=None) -
 
     chunks: list[dict] = []
     quarantined = 0
+    active_rate_period_end: str | None = base["effective_to"]
     for si, sec in enumerate(sections):
         chunk_id = f"{canonical}#s{si}"
         heading = sec["breadcrumb"][-1]
@@ -174,8 +215,20 @@ def build_chunks(url: str, page: ParsedPage, *, last_crawled: str, today=None) -
         facts: list[dict] = []
         header_row: list[str] = []
         n_item = 0
+        def add_fact(**kw):
+            fact = _fact(chunk_id, len(facts), **kw)
+            if page_type in ("interest_rates", "charges_schedule") and active_rate_period_end:
+                fact["effective_to"] = active_rate_period_end
+            facts.append(fact)
+
         for blk in sec["blocks"]:
             kind = blk[0]
+            block_text = " ".join(blk[1]) if kind == "tr" else str(blk[1])
+            period_end = _explicit_period_end(block_text)
+            if period_end:
+                active_rate_period_end = period_end
+            elif _EFFECTIVE_START.search(block_text):
+                active_rate_period_end = None
             if kind == "tr":
                 cells, is_header = blk[1], blk[2]
                 if is_header:
@@ -185,27 +238,25 @@ def build_chunks(url: str, page: ParsedPage, *, last_crawled: str, today=None) -
                     label, value = cells[0], " | ".join(c for c in cells[1:] if c)
                     quote = f"{label}: {value}"
                     lines.append(quote)
-                    facts.append(_fact(chunk_id, len(facts), kind="row", label=label, value=value, quote=quote,
-                                       headers=header_row))
+                    add_fact(kind="row", label=label, value=value, quote=quote, headers=header_row)
                 else:
                     lines.append(cells[0])
-                    facts.append(_fact(chunk_id, len(facts), kind="sentence", label=heading, value=cells[0], quote=cells[0]))
+                    add_fact(kind="sentence", label=heading, value=cells[0], quote=cells[0])
             elif kind == "li":
                 n_item += 1
                 text, ordered = blk[1], blk[2]
                 lines.append(f"{n_item}. {text}" if ordered else f"- {text}")
-                facts.append(_fact(chunk_id, len(facts), kind="item", label=heading, value=text, quote=text,
-                                   ordered=ordered))
+                add_fact(kind="item", label=heading, value=text, quote=text, ordered=ordered)
             else:  # paragraph
                 text = blk[1]
                 lines.append(text)
                 m = _LABEL_RE.match(text)
                 if m:
-                    facts.append(_fact(chunk_id, len(facts), kind="row", label=m.group(1), value=m.group(2), quote=text))
+                    add_fact(kind="row", label=m.group(1), value=m.group(2), quote=text)
                 elif (page_type == "faq" or _in_faq(sec["breadcrumb"])) and len(sec["breadcrumb"]) >= 3:
-                    facts.append(_fact(chunk_id, len(facts), kind="qa", label=heading, value=text, quote=text))
+                    add_fact(kind="qa", label=heading, value=text, quote=text)
                 else:
-                    facts.append(_fact(chunk_id, len(facts), kind="sentence", label=heading, value=text, quote=text))
+                    add_fact(kind="sentence", label=heading, value=text, quote=text)
 
         text = "\n".join(lines)
         if looks_like_injection(text):
@@ -243,7 +294,8 @@ def build_chunks(url: str, page: ParsedPage, *, last_crawled: str, today=None) -
 
     info = {
         "url": canonical, "title": page.title, "page_type": page_type, "rank": rank, "lang": page.lang,
-        "published": base["published"], "effective_from": base["effective_from"], "expiry": expiry,
+        "published": base["published"], "effective_from": base["effective_from"],
+        "effective_to": base["effective_to"], "expiry": expiry,
         "reviewed": base["reviewed"], "doc_version": base["doc_version"], "product": page_product,
         "chunks": len(chunks), "quarantined_chunks": quarantined,
     }
@@ -255,18 +307,20 @@ def _in_faq(breadcrumb: list[str]) -> bool:
 
 
 def page_flags(info: dict, today) -> list[str]:
-    """Stale / expired / undated flags (review age: 90 days rates and charges, 365 otherwise)."""
+    """Mark explicit expiry and review age; dated rates/charges have no arbitrary age cutoff."""
     from ..domain import DEFAULT_REVIEW_AGE, REVIEW_AGE_DAYS
 
     flags: list[str] = []
-    exp = parse_date(info.get("expiry"))
+    exp = parse_date(info.get("expiry") or info.get("effective_to"))
     if exp and exp < today:
         flags.append("expired")
     if info["page_type"] in ("charges_schedule", "interest_rates") and not (info.get("effective_from") or info.get("published")):
         flags.append("undated")
     reviewed = parse_date(info.get("reviewed") or info.get("published"))
-    max_age = REVIEW_AGE_DAYS.get(info["page_type"], DEFAULT_REVIEW_AGE)
-    if reviewed and (today - reviewed).days > max_age and "expired" not in flags:
+    max_age = REVIEW_AGE_DAYS.get(info["page_type"])
+    if max_age is None and info["page_type"] not in ("charges_schedule", "interest_rates"):
+        max_age = DEFAULT_REVIEW_AGE
+    if max_age is not None and reviewed and (today - reviewed).days > max_age and "expired" not in flags:
         flags.append("stale_review")
     if info.get("quarantined_chunks"):
         flags.append("injection_quarantined")

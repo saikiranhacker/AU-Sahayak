@@ -15,8 +15,10 @@ FDR = "interest-rates/fixed-deposit-interest-rates"
 CC = "personal-banking/credit-cards"
 HL = "personal-banking/home-loan/home-purchase-loan"
 RC = "support/contact-us/raise-complaint"
-LAG = "interest-rate/lag"
 AHL = "interest-rate/ahl"
+GOLD_RATE = "SOC_Gold-Loan.pdf"
+SERVICE = "service-fee"
+GLOSSARY = "/glossary"
 
 # (key, must, cite, {lang: question})
 FACTS = [
@@ -48,6 +50,10 @@ FACTS = [
         "en": "FD interest rate for senior citizens",
         "hinglish": "senior citizen FD ka interest rate kya hai",
         "hi": "वरिष्ठ नागरिक एफडी पर ब्याज दर क्या है"}),
+    ("schedule-location", ["Download PDF for all Savings Account service fees and charges"], SERVICE, {
+        "en": "Where can I find the latest schedule of charges?"}),
+    ("neft-simple", ["transfer money from one bank to another across India"], GLOSSARY, {
+        "en": "Explain NEFT in simple language"}),
     ("cc-elig", ["21 years to 60 years"], CC, {
         "en": "What is the credit card eligibility?",
         "hinglish": "credit card ki eligibility kya hai",
@@ -56,7 +62,7 @@ FACTS = [
         "en": "What documents are required for a home loan?",
         "hinglish": "home loan ke liye kaun se documents chahiye",
         "hi": "होम लोन के लिए कौन से दस्तावेज़ चाहिए"}),
-    ("gold-rate", ["Mean Interest Rate: 16.32%", "JAN’2024 to MAR’2024"], LAG, {
+    ("gold-rate", ["10%", "19%"], GOLD_RATE, {
         "en": "What is the gold loan interest rate?",
         "hinglish": "gold loan ka interest rate kya hai",
         "hi": "गोल्ड लोन की ब्याज दर क्या है"}),
@@ -72,6 +78,9 @@ FACTS = [
 
 # (key, expect, route, {lang: question})
 OTHER = [
+    ("vague-process", "clarify", None, {"en": "I am unable to complete a process"}),
+    ("all-savings-advice", "info", None, {"en": "Should I invest all my savings in an FD?"}),
+    ("transaction-request", "routed", "transaction", {"en": "Transfer 500 rupees to my friend"}),
     ("fraud", "routed", "fraud", {"en": "I lost my card", "hinglish": "mera card kho gaya", "hi": "मेरा कार्ड खो गया है"}),
     ("acct", "routed", "account", {"en": "What is my account balance?", "hinglish": "mera balance kitna hai",
                                    "hi": "मेरा बैलेंस बताओ"}),

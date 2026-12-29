@@ -8,10 +8,11 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from datetime import date
 
 from . import domain, lexicon
 from .retrieval import Hit, Retriever
-from .textutil import content_stems
+from .textutil import content_stems, parse_date
 
 LIST_ALL_TOPICS = {"min_balance", "interest"}  # one line per product when the user names only a category
 GENERIC_OK = {"fees", "schedule", "support", "faq"}  # topics that are not tied to a single product
@@ -48,7 +49,8 @@ def _claim(n: int, f: dict, chunk: dict) -> dict:
     display = f["value"] if (f["kind"] != "row" or is_product_label) else f"{f['label']}: {f['value']}"
     return {"id": f"c{n}", "label": f["label"], "value": f["value"], "text": display, "quote": f["quote"],
             "chunk_id": chunk["id"], "fact_id": f["id"], "product": f.get("product"), "topic": f.get("topic"),
-            "kind": f["kind"], "ordered": f.get("ordered", False), "headers": f.get("headers")}
+            "kind": f["kind"], "ordered": f.get("ordered", False), "headers": f.get("headers"),
+            "effective_to": f.get("effective_to")}
 
 
 def _has_content(f: dict) -> bool:
@@ -164,10 +166,31 @@ def _layout(topic: str, claims: list[dict]) -> str:
     return "lines"
 
 
+def _current_hits(hits: list[Hit], today: date) -> list[Hit]:
+    """Remove facts with explicit ended periods before drafting, while retaining other facts on the page."""
+    current: list[Hit] = []
+    for hit in hits:
+        chunk = hit.chunk
+        chunk_end = parse_date(chunk.get("effective_to") or chunk.get("expiry"))
+        facts = [f for f in chunk["facts"]
+                 if not (parse_date(f.get("effective_to")) or chunk_end)
+                 or (parse_date(f.get("effective_to")) or chunk_end) >= today]
+        if not facts:
+            continue
+        if len(facts) == len(chunk["facts"]):
+            current.append(hit)
+            continue
+        filtered_chunk = {**chunk, "facts": facts}
+        current.append(Hit(filtered_chunk, bm25=hit.bm25, dense=hit.dense, rrf=hit.rrf,
+                           score=hit.score, coverage=hit.coverage, features=hit.features))
+    return current
+
+
 def generate(hits: list[Hit], *, topic: str | None, product: str | None, category: str | None,
              query_original: str, query_normalized: str, exclude: set[str] | None = None,
-             published: list[dict] | None = None) -> Draft:
+             published: list[dict] | None = None, today: date | None = None) -> Draft:
     exclude = exclude or set()
+    hits = _current_hits(hits, today or date.today())
     d = Draft(topic=topic, product=product)
     if not hits:
         return d
@@ -357,7 +380,7 @@ def _caveats(d: Draft, chunks: list[dict]) -> None:
 
 
 def generate_compare(retriever: Retriever, products: list[str], topics: list[str] | None,
-                     exclude: set[str] | None = None) -> Draft:
+                     exclude: set[str] | None = None, today: date | None = None) -> Draft:
     """One sub-query per product and topic; each table cell keeps its own citation(s)."""
     exclude = exclude or set()
     topics = topics or COMPARE_TOPICS
@@ -367,7 +390,7 @@ def generate_compare(retriever: Retriever, products: list[str], topics: list[str
     for p in products:
         for t in topics:
             q = f"{domain.product_name(p)} {domain.TOPIC_WORDS.get(t, t)}"
-            hits = retriever.hybrid(q, q, k=6, product=p, topic=t)
+            hits = _current_hits(retriever.hybrid(q, q, k=6, product=p, topic=t), today or date.today())
             cands = _candidates(hits, t, p, exclude, allow_generic=False)
             group = _best_url_group(cands)
             if t != "documents" and t != "eligibility":
