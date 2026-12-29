@@ -154,7 +154,7 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
     '.starter:hover{border-color:#f26b21;box-shadow:0 4px 14px rgba(242,107,33,.18);transform:translateY(-1px)}',
     '.qs{margin:6px 0 0;padding:0;list-style:none}.qs li{margin-bottom:8px}.qs .q{font-weight:600}',
     'table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}',
-    '.tw{overflow-x:auto;max-width:100%}.tw table{min-width:100%;width:max-content}.tw td{white-space:nowrap}.tw th{white-space:normal;vertical-align:bottom}.tw tr>*:first-child{max-width:130px;white-space:normal}.tw tbody tr:nth-child(even) td,.tw tbody tr:nth-child(even) th{background:var(--surface)}',
+    '.tw{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border-radius:10px;scrollbar-width:thin}.tw:focus-visible{outline:2px solid #f26b21;outline-offset:2px}.tw table{min-width:100%;width:max-content}.tw td{white-space:nowrap}.tw th{white-space:normal;vertical-align:bottom}.tw tr>*:first-child{max-width:150px;white-space:normal}.tw tbody tr:nth-child(even) td,.tw tbody tr:nth-child(even) th{background:var(--surface)}',
     'th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th:last-child,td:last-child{border-right:0}tr:last-child th,tr:last-child td{border-bottom:0}th{background:var(--surface)}',
     'td.conflict{background:var(--warnbg)}td.missing{color:var(--muted);font-style:italic}',
     '.links{display:flex;flex-direction:column;gap:6px;margin:6px 0 2px}',
@@ -579,7 +579,7 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
         body.appendChild(tr);
       });
       t.appendChild(body);
-      return t;
+      return h('div', { class: 'tw', role: 'region', tabindex: '0', 'aria-label': 'Comparison table; scroll horizontally to see all products' }, t);
     }
     function proofCards(cites) {
       var d = h('details', { class: 'proof' });

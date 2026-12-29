@@ -283,6 +283,10 @@ class Pipeline:
         if resp.get("closest_page"):
             shown.add(resp["closest_page"]["url"])
         related = self.directory.search(query_n, k=4)
+        if re.search(r"\bschedule of (?:charges|fees)\b", query_n, re.I) and self.st:
+            notice = self._page_by_hint(self.st, "/notice-board")
+            if notice and notice["url"] not in shown:
+                related = [notice] + [r for r in related if r["url"] != notice["url"]]
         if resp["status"] == "abstained" and related and not (shown & {r["url"] for r in related}):
             # a title-matched official page is a better pointer than an unrelated nearest chunk
             best = related.pop(0)
@@ -292,6 +296,9 @@ class Pipeline:
             resp["answer"] = "\n".join(parts)
             resp["blocks"] = [{"t": "text", "text": p} for p in parts]
         related = [r for r in related if r["url"] not in shown and r["url"] != (resp.get("closest_page") or {}).get("url")]
+        understood = resp.get("trace", {}).get("understand", {})
+        if resp["status"] == "abstained" and understood.get("topic") == "interest":
+            related = []  # the closest official rates page is already shown; do not add unrelated loan-rate pages
         prod = resp.get("_ctx_product")
         seen_titles: set[str] = set()
         keep = []
@@ -356,6 +363,12 @@ class Pipeline:
         if g.route == "account":
             resp.update(status="routed", answer=t("route_account", lang), routing={"type": "account", "page": None})
             return resp
+        if g.route == "transaction":
+            resp.update(status="routed", answer=t("route_transaction", lang), routing={"type": "transaction", "page": None})
+            return resp
+        if g.route == "advice":
+            resp.update(status="info", answer=t("financial_advice", lang))
+            return resp
         if g.route == "scope":
             resp.update(status="info", answer=t("route_scope", lang), category="invalid")
             return resp
@@ -392,6 +405,9 @@ class Pipeline:
         if not self._is_banking(u, g.masked_text):
             resp["trace"]["guard"]["route"] = "offtopic"
             return self._offtopic(resp, lang)
+        if u.topic == "support" and re.search(r"\b(?:complete|finish)\s+(?:a|the|this|that)\s+process\b", u.normalized):
+            resp.update(status="clarify", answer=t("clarify_process", lang))
+            return resp
         # circuit breaker: search-only fallback
         cfg = self.config()
         if cfg["search_only"] or self.breaker.in_flight > cfg["max_in_flight"]:
@@ -478,9 +494,23 @@ class Pipeline:
             return True
         if domain.detect_category(u.normalized):
             return True
+        if u.topic == "support":
+            return True
         low = text.lower().strip()
         marker = low.split()[:1] and low.split()[0] in lexicon.FOLLOWUP_OPENERS or low.startswith(lexicon.FOLLOWUP_PHRASES)
         return bool(u.inherited) and bool(marker)
+
+    @staticmethod
+    def _glossary_chunks(retr, u) -> list[dict]:
+        terms = set(content_stems(u.normalized))
+        out = []
+        for chunk in retr.docs:
+            if "glossary" not in chunk["title"].lower() or not chunk.get("breadcrumb"):
+                continue
+            match = re.match(r"\s*\d+[.)]?\s*([A-Z][A-Z0-9-]{1,})\b", chunk["breadcrumb"][-1])
+            if match and match.group(1).lower() in terms and any(f["kind"] == "sentence" for f in chunk["facts"]):
+                out.append(chunk)
+        return out
 
     @staticmethod
     def _category(resp: dict) -> str:
@@ -502,6 +532,10 @@ class Pipeline:
         if u.topic == "support":  # generic wording ("account not opening") must still reach the support page
             query_n = f"{query_n} {domain.TOPIC_WORDS['support']} unable complete process grievance"
         hits = retr.hybrid(u.original, query_n, k=6, product=product, topic=u.topic, category=u.category)
+        glossary_chunks = self._glossary_chunks(retr, u) if u.definition else []
+        if glossary_chunks:
+            have = {h.chunk["id"] for h in hits}
+            hits = hits + [Hit(c) for c in glossary_chunks if c["id"] not in have]
         category = u.category
         conf = confidence(hits)
         if u.topic == "support" and hits:  # a support answer needs the steps and the channels from the same page
@@ -513,6 +547,14 @@ class Pipeline:
                         1 for f in c["facts"] if f.get("topic") == "support" and f["kind"] != "sentence")
             top_url = max(by_url, key=by_url.get) if by_url else min(hits, key=lambda h: h.chunk["rank"]).chunk["url"]
             hits = hits + [Hit(c) for c in retr.docs if c["url"] == top_url and c["id"] not in have]
+        if u.topic == "schedule":  # the official charges page may be titled "Service Fees and Charges"
+            have = {h.chunk["id"] for h in hits}
+            schedule_chunks = [c for c in retr.docs if c["page_type"] == "charges_schedule" and any(
+                f.get("topic") == "schedule" and (f.get("label", "").lower().startswith("effective")
+                    or (re.match(r"download\s+pdf\s+for\b", str(f.get("value") or "").strip(), re.I)
+                        and "old" not in str(f.get("value") or "").lower()))
+                for f in c["facts"])]
+            hits = hits + [Hit(c) for c in schedule_chunks if c["id"] not in have]
         resp["trace"]["retrieval"] = {"confidence": round(conf, 3), "hits": [h.brief() for h in hits[:5]]}
         if u.topic == "interest" and hits:  # a rate table is numbers, so it ranks low lexically: pull in the whole table page
             have = {h.chunk["id"] for h in hits}
@@ -539,7 +581,7 @@ class Pipeline:
             resp["trace"]["published_question"] = published[0]["id"]
             have = {h.chunk["id"] for h in hits}
             hits = hits + [Hit(c) for c in published if c["id"] not in have]
-        pub_ids = {c["id"] for c in published}
+        pub_ids = {c["id"] for c in published} | {c["id"] for c in glossary_chunks}
 
         today = self.today()
         link_ok = lambda url: url in st.idx["pages"] and url not in st.failed
@@ -549,7 +591,9 @@ class Pipeline:
             draft = generate(hits, topic=u.topic, product=product, category=category,
                              query_original=u.original, query_normalized=query_n, exclude=exclude, published=published)
             if low_conf and not (draft.topic == "faq" and draft.claims and all(
-                    retr.by_id[c["chunk_id"]]["page_type"] == "support" or c["chunk_id"] in pub_ids
+                    retr.by_id[c["chunk_id"]]["page_type"] == "support"
+                    or (u.definition and retr.by_id[c["chunk_id"]]["page_type"] == "faq")
+                    or c["chunk_id"] in pub_ids
                     for c in draft.claims)):
                 return self._abstain(resp, lang, hits, "not_found")
             if not draft.claims:
@@ -565,6 +609,10 @@ class Pipeline:
             return self._abstain(resp, lang, hits, "not_covered" if u.topic == "faq" else "not_found")
         draft, rep = max(attempts, key=lambda a: (a[1].ok, len(a[1].supported_ids())))
         if not rep.supported_ids():
+            stale_rate = u.topic == "interest" and any(
+                "freshness window" in problem for result in rep.results.values() for problem in result["problems"])
+            if stale_rate:
+                return self._abstain(resp, lang, hits, "stale_rate", gaps=rep.gaps)
             return self._abstain(resp, lang, hits, "not_found", gaps=rep.gaps)
         resp["trace"]["verify"] = {cid: {"status": r["status"], "checks": r["checks"], "problems": r["problems"]}
                                    for cid, r in rep.results.items()}

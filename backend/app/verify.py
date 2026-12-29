@@ -64,6 +64,10 @@ def verify_claim(claim: dict, retriever: Retriever, *, today: date, link_ok: Cal
     if eff and eff > today:
         date_ok = False
         problems.append("source is not effective yet")
+    if (chunk["page_type"] == "interest_rates" and eff
+            and (today - eff).days > domain.REVIEW_AGE_DAYS["interest_rates"]):
+        date_ok = False
+        problems.append("interest rate effective date is outside the 90-day freshness window")
     if chunk["page_type"] in ("charges_schedule", "interest_rates") and not (chunk.get("effective_from") or chunk.get("published")):
         date_ok = False
         problems.append("rate/charge page has no published date")

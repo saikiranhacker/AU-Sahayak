@@ -75,6 +75,14 @@ _ACCOUNT_RE = re.compile(
     r"\b(check|show|what is) my (account )?balance\b|\bmera (account )?balance\b",
     re.I,
 )
+_TRANSACTION_ACTION_RE = re.compile(
+    r"^\s*(?:please\s+)?(?:transfer|send|pay|withdraw)\b|"
+    r"^\s*(?:i want to|i need to|please help me)\s+(?:transfer|send|pay|withdraw)\b", re.I)
+_ALL_SAVINGS_ADVICE_RE = re.compile(
+    r"\b(?:should i|should we|would it be wise to|do you recommend|recommend that i|advise me to)\b.{0,80}"
+    r"\b(?:invest|put|keep|deposit|allocate)\b|"
+    r"\b(?:invest|put|keep|deposit|allocate)\b.{0,60}\b(?:all|entire|whole)\b.{0,20}"
+    r"\b(?:my|our)\s+(?:savings|money|funds)\b", re.I)
 _GENERIC_BALANCE_RE = re.compile(
     r"(minimum|min\.?|average|avg|zero)( monthly| quarterly)?[ -]balance|न्यूनतम बैलेंस|minimum amount", re.I)
 _OTHER_BANK_RE = re.compile(
@@ -148,7 +156,7 @@ class GuardResult:
     masked_text: str
     pii: list[str] = field(default_factory=list)
     injection: bool = False
-    # "fraud" | "account" | "greeting" | "thanks" | "scope" | "branch" | "emergency" | "offtopic" | None
+    # "fraud" | "account" | "transaction" | "advice" | "greeting" | "thanks" | "scope" | "branch" | "emergency" | "offtopic" | None
     route: str | None = None
     intent: str = "informational"
 
@@ -162,6 +170,10 @@ def guard(text: str) -> GuardResult:
     neutral = _GENERIC_BALANCE_RE.sub(" ", masked)
     if (_ACCOUNT_RE.search(neutral) and not _GENERIC_ASK_RE.search(masked)) or own_account_request(masked):
         return GuardResult(masked, pii, route="account", intent="account")
+    if _ALL_SAVINGS_ADVICE_RE.search(masked):
+        return GuardResult(masked, pii, route="advice", intent="financial_advice")
+    if _TRANSACTION_ACTION_RE.search(masked):
+        return GuardResult(masked, pii, route="transaction", intent="transaction")
     if _GREETING_RE.match(masked):
         return GuardResult(masked, pii, route="greeting", intent="greeting")
     if _THANKS_RE.match(masked):

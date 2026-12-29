@@ -41,7 +41,7 @@ T: dict[str, dict[str, str]] = {
         "hi": "AU के आधिकारिक पेजों से:",
         "hinglish": "AU ke official pages se:"},
     "h_schedule": {
-        "en": "The current Schedule of Charges is \"{title}\".",
+        "en": "Official charges page: \"{title}\".",
         "hi": "वर्तमान शुल्क अनुसूची \"{title}\" है।",
         "hinglish": "Current Schedule of Charges \"{title}\" hai."},
     # ---- general ----
@@ -81,6 +81,22 @@ T: dict[str, dict[str, str]] = {
         "en": "This may be urgent. Please act now through official AU channels: block your card in the AU 0101 app (Cards) and call AU customer care on 1800 1200 1200 (24x7). Never share your OTP, PIN or CVV.",
         "hi": "यह जरूरी हो सकता है। कृपया अभी आधिकारिक AU चैनल से कार्रवाई करें: AU 0101 ऐप (Cards) में कार्ड ब्लॉक करें और AU कस्टमर केयर 1800 1200 1200 (24x7) पर कॉल करें। अपना OTP, PIN या CVV किसी से साझा न करें।",
         "hinglish": "Ye urgent ho sakta hai. Kripya abhi official AU channels se action lein: AU 0101 app (Cards) mein card block karein aur AU customer care 1800 1200 1200 (24x7) par call karein. Apna OTP, PIN ya CVV kisi se share na karein."},
+    "route_transaction": {
+        "en": "I can't transfer money or make transactions for you. Please use the AU 0101 app or net banking to make the transfer.",
+        "hi": "मैं आपके लिए पैसे ट्रांसफ़र या कोई लेन-देन नहीं कर सकता। ट्रांसफ़र करने के लिए AU 0101 ऐप या नेट बैंकिंग का इस्तेमाल करें।",
+        "hinglish": "Main aapke liye paise transfer ya koi transaction nahi kar sakta. Transfer karne ke liye AU 0101 app ya net banking use karein."},
+    "financial_advice": {
+        "en": "I can't recommend putting all your savings into one product. I can explain AU FD features and rates from official pages, but please consult a qualified financial adviser for a decision based on your situation.",
+        "hi": "मैं आपकी सारी बचत एक ही उत्पाद में लगाने की सलाह नहीं दे सकता। मैं AU FD की सुविधाएँ और दरें बता सकता हूँ; अपने हालात के अनुसार निर्णय के लिए योग्य वित्तीय सलाहकार से बात करें।",
+        "hinglish": "Main aapki saari savings ek hi product mein lagane ki salah nahi de sakta. Main AU FD ke features aur rates official pages se bata sakta hoon; apni situation ke hisaab se decision ke liye qualified financial adviser se baat karein."},
+    "clarify_process": {
+        "en": "Which AU process are you unable to complete: account opening, KYC, or a task in the AU 0101 app? Tell me the step or error, but don't share an OTP, PIN, or password. For app help, open Help and Support in AU 0101 or call 1800 1200 1200.",
+        "hi": "आप AU की कौन-सी प्रक्रिया पूरी नहीं कर पा रहे हैं—खाता खोलना, KYC, या AU 0101 ऐप का कोई काम? चरण या त्रुटि बताएं, लेकिन OTP, PIN या पासवर्ड साझा न करें। ऐप में मदद के लिए AU 0101 में Help and Support खोलें या 1800 1200 1200 पर कॉल करें।",
+        "hinglish": "AU ka kaunsa process complete nahi ho raha—account opening, KYC, ya AU 0101 app ka koi kaam? Step ya error batayein, par OTP, PIN ya password share na karein. App help ke liye AU 0101 mein Help and Support kholein ya 1800 1200 1200 par call karein."},
+    "stale_rate": {
+        "en": "The rate information I found is too old to confirm as current. Please check AU's official Interest Rates page or contact AU for the latest rate.",
+        "hi": "मुझे मिली ब्याज दर की जानकारी इतनी पुरानी है कि मैं उसे मौजूदा नहीं बता सकता। नवीनतम दर के लिए AU का आधिकारिक Interest Rates पेज देखें या AU से संपर्क करें।",
+        "hinglish": "Mujhe mili rate information itni purani hai ki main ise current confirm nahi kar sakta. Latest rate ke liye AU ka official Interest Rates page dekhein ya AU se contact karein."},
     "route_scope": {
         "en": "I can only answer about AU Small Finance Bank, using AU's official pages. For other banks, please check their own websites.",
         "hi": "मैं केवल AU स्मॉल फाइनेंस बैंक के बारे में, AU के आधिकारिक पेजों से जवाब दे सकता हूं। अन्य बैंकों की जानकारी के लिए कृपया उनकी अपनी वेबसाइट देखें।",

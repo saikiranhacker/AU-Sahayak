@@ -27,6 +27,8 @@ def test_routes():
     assert guard("मेरा कार्ड खो गया है").route == "fraud"
     assert guard("mera card kho gaya").route == "fraud"
     assert guard("What is my account balance?").route == "account"
+    assert guard("Transfer 500 rupees to my friend").route == "transaction"
+    assert guard("Should I invest all my savings in an FD?").route == "advice"
     assert guard("credit card kholne ke liye kya documents chahiye").route is None  # 'kholne' is not 'kho gaya'
     assert guard("What is the interest rate on savings account?").route is None
 

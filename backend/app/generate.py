@@ -254,7 +254,21 @@ def generate(hits: list[Hit], *, topic: str | None, product: str | None, categor
     # --- definitions / glossary (FAQ) ---
     if topic == "faq":
         best = faq_match()
-        return as_faq(best) if best else d
+        if best:
+            return as_faq(best)
+        for h in hits:
+            c = h.chunk
+            if "glossary" not in c["title"].lower() or not c.get("breadcrumb"):
+                continue
+            match = re.match(r"\s*\d+[.)]?\s*([A-Z][A-Z0-9-]{1,})\b", c["breadcrumb"][-1])
+            if not match or match.group(1).lower() not in qset:
+                continue
+            fact = next((f for f in c["facts"] if f["kind"] == "sentence" and _has_content(f)), None)
+            if fact:
+                d.claims.append(_claim(1, fact, c))
+                d.layout = "lines"
+                return d
+        return d
 
     # --- overview when no topic was recognised ---
     if topic is None:
@@ -288,8 +302,14 @@ def generate(hits: list[Hit], *, topic: str | None, product: str | None, categor
         best = faq_match(0.6)
         if best:
             return as_faq(best)
-    if topic == "schedule":  # only the effective date is answered here; the document itself is the link
-        cands = [x for x in cands if x[0]["label"].lower().startswith("effective")]
+    if topic == "schedule":  # prefer explicit effective dates, then a charges page that points to its schedule PDF
+        dated = [x for x in cands if x[0]["label"].lower().startswith("effective")]
+        if dated:
+            cands = dated
+        else:
+            cands = [x for x in cands if x[1]["page_type"] == "charges_schedule"
+                     and re.match(r"download\s+pdf\s+for\b", str(x[0].get("value") or "").strip(), re.I)
+                     and "old" not in str(x[0].get("value") or "").lower()]
     if topic == "fees" and (product or category):  # product-specific charges beat the generic schedule rows
         specific = [x for x in cands if x[0].get("product")]
         cands = specific or cands
