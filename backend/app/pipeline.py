@@ -356,6 +356,9 @@ class Pipeline:
         if g.injection:
             resp.update(status="refused", answer=t("refusal", lang))
             return resp
+        if g.pii:
+            resp.update(status="refused", answer=t("pii_refused", lang), category="invalid")
+            return resp
         if g.route == "fraud":
             page = self._page_by_hint(st, "report-fraud", "safe-banking")
             resp.update(status="routed", answer=t("route_fraud", lang), routing={"type": "fraud", "page": page})
@@ -377,17 +380,13 @@ class Pipeline:
             resp.update(status="routed", answer=t("route_branch", lang), routing={"type": "branch", "page": page})
             return resp
         if g.route == "emergency":
-            resp.update(status="info", answer=t("route_emergency", lang), category="emergency")
-            return resp
+            return self._offtopic(resp, lang)
         if g.route == "offtopic":
             return self._offtopic(resp, lang)
         if g.route in ("greeting", "thanks"):
             resp.update(status="info", answer=t(g.route, lang))
             resp["suggestions"] = [{"label": j["label"][lang], "query": j["query"][lang]} for j in JOURNEYS[:3]]
             return resp
-        if g.pii:
-            resp["caveats"].append(t("pii_notice", lang))
-
         # 2. Understand
         u = understand(g.masked_text, sess.ctx, st.normalizer, lang_pref)
         lang = u.lang
@@ -434,7 +433,6 @@ class Pipeline:
                 return None
             out = copy.deepcopy(cached)
             out.update(session_id=sess.id, cached=True, pii_masked=g.pii)
-            out["caveats"] = list(out["caveats"]) + ([t("pii_notice", lang)] if g.pii else [])
             self._update_ctx(sess, u, out.pop("_ctx_product", None), u.topic)
             out.pop("_ctx_product", None)
             return out

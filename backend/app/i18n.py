@@ -117,6 +117,10 @@ T: dict[str, dict[str, str]] = {
         "en": "I masked sensitive details in your message. Please never share OTP, PIN, CVV or full card numbers.",
         "hi": "मैंने आपके संदेश में संवेदनशील जानकारी छिपा दी है। कृपया OTP, PIN, CVV या पूरा कार्ड नंबर कभी साझा न करें।",
         "hinglish": "Maine aapke message mein sensitive details mask kar di hain. Kripya OTP, PIN, CVV ya poora card number kabhi share na karein."},
+    "pii_refused": {
+        "en": "Please do not share sensitive information in this chat, such as Aadhaar, PAN, CVV, OTP, PIN, passwords, full card numbers or account numbers.",
+        "hi": "कृपया इस चैट में आधार, PAN, CVV, OTP, PIN, पासवर्ड, पूरा कार्ड नंबर या बैंक खाते का नंबर जैसी संवेदनशील जानकारी साझा न करें।",
+        "hinglish": "Kripya is chat mein Aadhaar, PAN, CVV, OTP, PIN, password, poora card number ya account number jaise sensitive details share na karein."},
     "clarify": {
         "en": "I can't pick an account for you, but I can compare the published features. A few quick questions:",
         "hi": "मैं आपके लिए खाता नहीं चुन सकता, लेकिन प्रकाशित सुविधाओं की तुलना कर सकता हूं। कुछ छोटे सवाल:",

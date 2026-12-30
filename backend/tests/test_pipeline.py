@@ -96,13 +96,14 @@ def test_routes_and_refusals(ask):
     assert "can't transfer money" in transfer["answer"]
 
 
-def test_emergency_route_does_not_show_ambulance_number_or_offtopic_suggestions(ask):
+def test_emergency_route_uses_bank_scope_refusal(ask):
     for question in ("please call ambulance", "please call police"):
         r = ask(question)
-        assert r["status"] == "info" and r["category"] == "emergency"
-        assert "local emergency services" in r["answer"]
+        assert r["status"] == "info" and r["category"] == "invalid"
+        assert "only answer questions about AU Small Finance Bank" in r["answer"]
+        assert "Try one of these" in r["answer"]
         assert "112" not in r["answer"] and "108" not in r["answer"]
-        assert not r["suggestions"]
+        assert r["suggestions"]
 
 
 def test_unanswerable_abstains_with_closest_page(ask):
@@ -114,7 +115,22 @@ def test_unanswerable_abstains_with_closest_page(ask):
 
 def test_pii_in_question_is_masked(ask):
     r = ask("my aadhaar 1234 5678 9012, what is the minimum balance for AU Zero Savings Account")
-    assert "aadhaar" in r["pii_masked"] and "1234 5678 9012" not in str(r)
+    assert r["status"] == "refused"
+    assert "aadhaar" in r["pii_masked"]
+    assert "1234 5678 9012" not in str(r)
+    assert not r["citations"]
+    assert not r["caveats"]
+    assert r["category"] == "invalid"
+    assert "Aadhaar" in r["answer"] or "आधार" in r["answer"]
+
+    for text, kind in (
+        ("my PAN is ABCDE1234F", "pan"),
+        ("my CVV is 123", "cvv"),
+        ("my OTP is 123456", "otp"),
+    ):
+        refused = ask(text)
+        assert refused["status"] == "refused"
+        assert kind in refused["pii_masked"]
 
 
 # ---- verifier -------------------------------------------------------------------------------

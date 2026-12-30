@@ -183,7 +183,7 @@ def guard(text: str) -> GuardResult:
     if _BRANCH_RE.search(masked):
         return GuardResult(masked, pii, route="branch", intent="branch")
     if _EMERGENCY_RE.search(masked) and not banking_signal(masked):
-        return GuardResult(masked, pii, route="emergency", intent="out_of_scope")
+        return GuardResult(masked, pii, route="offtopic", intent="out_of_scope")
     if _OFFTOPIC_RE.search(masked) and not re.search(r"\b(bank|account|loan|card|deposit|fd|interest|au)\b", masked, re.I):
         return GuardResult(masked, pii, route="offtopic", intent="out_of_scope")
     return GuardResult(masked, pii)

@@ -27,6 +27,7 @@ title: 'AU Sahayak', sub: 'Verified answers from official AU pages', placeholder
       f_consent: 'I agree that AU Sahayak may store my name, mobile number and email to help with my request. They are deleted after {days} days.', err_consent: 'Please tick the box to continue.',
       f_slot: 'Preferred time for a call (optional)', slot_none: 'No preference', slot_morning: 'Morning', slot_afternoon: 'Afternoon', slot_evening: 'Evening',
       thanks_name: 'Thanks, {name}.', thanks_slot: 'Your preferred call time ({slot}) is noted.', hidden: '[details hidden]',
+      pii_refused: 'Please do not share sensitive information in this chat, such as Aadhaar, PAN, CVV, OTP, PIN, passwords, full card numbers or account numbers.',
       voice_mode: 'Voice mode', v_listen: 'Listening… ask your question', v_think: 'Checking official pages…', v_speak: 'Speaking… tap to interrupt',
       v_tap: 'Tap the mic to speak', v_stop: 'Stop speaking and listen', v_exit: 'Exit voice',
       v_denied: 'Microphone access is blocked. Allow it in your browser settings to use voice mode.',
@@ -55,6 +56,7 @@ title: 'AU सहायक', sub: 'AU के आधिकारिक पेज�
       f_consent: 'मैं सहमत हूं कि AU सहायक मेरी मदद के लिए मेरा नाम, मोबाइल नंबर और ईमेल सहेज सकता है। ये {days} दिन बाद हटा दिए जाते हैं।', err_consent: 'आगे बढ़ने के लिए बॉक्स पर टिक करें।',
       f_slot: 'कॉल के लिए पसंदीदा समय (वैकल्पिक)', slot_none: 'कोई पसंद नहीं', slot_morning: 'सुबह', slot_afternoon: 'दोपहर', slot_evening: 'शाम',
       thanks_name: 'धन्यवाद, {name}।', thanks_slot: 'कॉल के लिए आपका पसंदीदा समय ({slot}) नोट कर लिया गया है।', hidden: '[जानकारी छिपाई गई]',
+      pii_refused: 'कृपया इस चैट में आधार, PAN, CVV, OTP, PIN, पासवर्ड, पूरा कार्ड नंबर या बैंक खाते का नंबर जैसी संवेदनशील जानकारी साझा न करें।',
       voice_mode: 'वॉइस मोड', v_listen: 'सुन रहा हूं… अपना सवाल बोलिए', v_think: 'आधिकारिक पेज जांच रहा हूं…', v_speak: 'बोल रहा हूं… रोकने के लिए टैप करें',
       v_tap: 'बोलने के लिए माइक पर टैप करें', v_stop: 'बोलना रोकें और सुनें', v_exit: 'वॉइस बंद करें',
       v_denied: 'माइक्रोफ़ोन की अनुमति बंद है। वॉइस मोड के लिए ब्राउज़र सेटिंग में अनुमति दें।',
@@ -83,6 +85,7 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
       f_consent: 'Main sahmat hoon ki AU Sahayak meri madad ke liye mera naam, mobile number aur email save kar sakta hai. Ye {days} din baad delete ho jaate hain.', err_consent: 'Aage badhne ke liye box tick karein.',
       f_slot: 'Call ke liye pasandida time (optional)', slot_none: 'Koi preference nahi', slot_morning: 'Subah', slot_afternoon: 'Dopahar', slot_evening: 'Shaam',
       thanks_name: 'Shukriya, {name}.', thanks_slot: 'Call ke liye aapka pasandida time ({slot}) note kar liya gaya hai.', hidden: '[details hidden]',
+      pii_refused: 'Kripya is chat mein Aadhaar, PAN, CVV, OTP, PIN, password, poora card number ya account number jaise sensitive details share na karein.',
       voice_mode: 'Voice mode', v_listen: 'Sun raha hoon… apna sawal boliye', v_think: 'Official pages check kar raha hoon…', v_speak: 'Bol raha hoon… rokne ke liye tap karein',
       v_tap: 'Bolne ke liye mic par tap karein', v_stop: 'Bolna rokein aur sunein', v_exit: 'Voice band karein',
       v_denied: 'Microphone ki permission block hai. Voice mode ke liye browser settings mein allow karein.',
@@ -130,6 +133,7 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
     '.msg.bot a{color:var(--teal);font-weight:600}',
     '.msg p{margin:0 0 7px}.msg p:last-child{margin-bottom:0}.msg p.head{font-weight:700;margin-top:6px}.msg ul,.msg ol{margin:0 0 7px;padding-left:20px}.msg li{margin:3px 0}',
     '.note{font-size:14px;color:var(--warn);background:var(--warnbg);border-radius:10px;padding:7px 10px;margin:7px 0}',
+    '.msg.pii-alert{border:1.5px solid #c0392b;background:var(--warnbg);color:var(--warn);font-weight:600;box-shadow:0 2px 10px rgba(192,57,43,.12)}',
     '.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:8px;letter-spacing:.1px}',
     '.badge.verified{color:var(--teal);background:var(--tealbg)}.badge.partial,.badge.abstained,.badge.search_only{color:var(--warn);background:var(--warnbg)}.badge.routed,.badge.clarify,.badge.info,.badge.refused{color:var(--muted);background:var(--surface)}',
     '.cite{border:0;background:var(--tealbg);color:var(--teal);font-weight:700;cursor:pointer;padding:0 5px;margin-left:3px;border-radius:6px;font:inherit;font-size:11px;font-weight:700;vertical-align:super;line-height:1.5}',
@@ -357,6 +361,7 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
     function addUser(text) {
       var m = h('div', { class: 'msg user', text: text });
       log.appendChild(m); scrollEnd();
+      return m;
     }
 
     // ---- tab-scoped history: survives a page reload, cleared when the tab closes or on New chat ---------
@@ -414,13 +419,41 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
       if (v) { input.value = ''; send(v); }
     }
     var CALC_RE = /\b(?:(emi|fd|fixed deposit)\s+calc(?:ulator)?|calculate\s+(?:my\s+)?(emi|maturity))\b/i;
+    function containsSensitiveInfo(text) {
+      var s = String(text || '');
+      return /\botp\b[^\d\n]{0,20}\d{4,8}\b/i.test(s) ||
+        /\bcvv2?\b[^\d\n]{0,12}\d{3,4}\b/i.test(s) ||
+        /\b(?:atm\s+)?pin\b[^\d\n]{0,12}\d{4,6}\b/i.test(s) ||
+        /\b(?:password|passwd|pwd)\b\s*(?:is|:|=)\s*\S+/i.test(s) ||
+        /\b[A-Z]{5}\d{4}[A-Z]\b/i.test(s) ||
+        /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/.test(s) ||
+        /\b(?:\d[ -]?){13,19}\b/.test(s) ||
+        /\b[\w.+-]+@[\w-]+\.[\w.]+\b/i.test(s) ||
+        /(?:^|[^0-9])(?:\+91[\s-]?)?[6-9]\d{9}(?:[^0-9]|$)/.test(s) ||
+        /\b\d{9,18}\b/.test(s);
+    }
     function send(text, isRetry) {
       if (state.busy) return;
       if (voice.on) { vStop(); vPhase('thinking'); }
       if (!isRetry && CALC_RE.test(text)) { addUser(text); openCalc(/fd|fixed|maturity/i.test(text) ? 'fd' : 'emi'); if (voice.on) vListen(); return; }
+      if (containsSensitiveInfo(text)) {
+        var localResp = {
+          status: 'refused', category: 'invalid', language: state.uiLang,
+          answer: T('pii_refused'), pii_masked: ['sensitive'], blocks: [], caveats: [], citations: [],
+          suggestions: [], related_pages: [], closest_page: null, routing: null
+        };
+        var uEntry = { u: T('hidden') };
+        if (!isRetry) { hist.push(uEntry); saveHist(); }
+        hist.push({ b: slim(localResp) }); saveHist();
+        renderBot(localResp);
+        if (voice.on) vSpeak(localResp);
+        input.focus({ preventScroll: true });
+        return;
+      }
       state.busy = true;
       var gen = state.gen, uEntry = { u: text };
-      if (!isRetry) { addUser(text); hist.push(uEntry); saveHist(); }
+      var userBubble = null;
+      if (!isRetry) { userBubble = addUser(text); hist.push(uEntry); saveHist(); }
       var typing = h('div', { class: 'msg bot typing', role: 'status', 'aria-label': T('thinking') }, h('i'), h('i'), h('i')); log.appendChild(typing); scrollEnd();
       var lang = state.lang === 'auto' ? null : state.lang;
       call('/v1/chat', { message: text, lang: lang })
@@ -434,7 +467,11 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
           if (gen !== state.gen) return;  // New chat was pressed while this was in flight
           state.uiLang = resp.language || state.uiLang; applyChrome();
           normalizeSearchOnly(resp);
-          if (resp.pii_masked && resp.pii_masked.length) { uEntry.u = T('hidden'); saveHist(); }
+          if (resp.pii_masked && resp.pii_masked.length) {
+            uEntry.u = T('hidden');
+            if (userBubble) userBubble.textContent = T('hidden');
+            saveHist();
+          }
           hist.push({ b: slim(resp) }); saveHist();
           renderBot(resp);
           if (voice.on) vSpeak(resp);
@@ -550,6 +587,10 @@ title: 'AU Sahayak', sub: 'AU ke official pages se verified jawab', placeholder:
     function renderBot(resp, restoring) {
       normalizeSearchOnly(resp);
       var msg = h('div', { class: 'msg bot', tabindex: '-1' });
+      if (resp.status === 'refused' && resp.pii_masked && resp.pii_masked.length) {
+        msg.classList.add('pii-alert');
+        msg.setAttribute('role', 'alert');
+      }
       var label = T(resp.status) !== resp.status ? T(resp.status) : null;
       if (label && resp.status !== 'info') msg.appendChild(h('div', { class: 'badge ' + resp.status, text: (resp.status === 'verified' ? '✓ ' : '') + label }));
       if (resp.blocks && resp.blocks.length) msg.appendChild(renderBlocks(resp.blocks, msg));
